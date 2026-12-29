@@ -10,9 +10,9 @@ export const bio =
 // address. For a PDF, use an HTTPS URL or put the file in public/ and enter
 // its path (e.g. /resume.pdf) without the Pages base path.
 const contact = {
-  linkedin: "",
-  resume: "",
-  email: "",
+  linkedin: "https://www.linkedin.com/in/trent-derosa-40857323a/",
+  resume: "/Trent_DeRosa_Resume.pdf",
+  email: "trentderosa@gmail.com",
 };
 
 export const profileLinks: SiteLink[] = [
