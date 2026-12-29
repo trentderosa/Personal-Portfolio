@@ -1,0 +1,81 @@
+import type { SiteLink } from "./project";
+
+export const name = "Trent DeRosa";
+export const subtitle =
+  "Computer Science & Data Analytics at James Madison University · Incoming Full Stack Engineer Intern at Greystone · AI Engineer (Independent Consultant)";
+export const bio =
+  "I build cloud, enterprise, and local systems — from backend services and data pipelines to AI agents and client apps that actually ship.";
+
+// Empty values hide their links. Use a full LinkedIn URL and a bare email
+// address. For a PDF, use an HTTPS URL or put the file in public/ and enter
+// its path (e.g. /resume.pdf) without the Pages base path.
+const contact = {
+  linkedin: "",
+  resume: "",
+  email: "",
+};
+
+export const profileLinks: SiteLink[] = [
+  { label: "GitHub", href: "https://github.com/trentderosa" },
+  { label: "LinkedIn", href: contact.linkedin },
+  {
+    label: "Resume PDF",
+    href: contact.resume.startsWith("/")
+      ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${contact.resume}`
+      : contact.resume,
+  },
+  { label: "Email", href: contact.email && `mailto:${contact.email}` },
+].filter(({ href }) => href);
+
+export const experience = [
+  {
+    title: "AI Engineer (Independent Consultant)",
+    dates: "Sept 2026 – Present",
+    description:
+      "Building custom AI agents and applications for SMB clients, running discovery calls and live demos, and scoping solutions directly with stakeholders.",
+  },
+  {
+    title: "Greystone — IT Intern (Returning Summer 2027 as Full Stack Engineer Intern)",
+    dates: "June 2026 – Aug 2026",
+    description:
+      "Built a Power BI/Power Query vulnerability dashboard from Tenable scan data, audited TopDesk ticket queues, shipped a Python (Microsoft Fabric) + NoSQL + Salesforce Apex duplicate-contact detection workflow, and conducted enterprise loan-servicing platform research to help inform leadership’s decision.",
+  },
+  {
+    title: "James Madison University — Undergraduate Research Assistant (AI & Education)",
+    dates: "Spring 2026",
+    description:
+      "Researching AI tools and data visualization in education with Dr. Byrd and Dr. Veiga.",
+  },
+];
+
+export const moreProjects = [
+  {
+    title: "LCO Junk Removal",
+    summary:
+      "Live production client website showing what the business does, paired with a Formspree-backed quote-intake backend for customer leads (HTML/CSS/JS, Netlify).",
+    links: [
+      { label: "Website", href: "https://lcojunkremoval.com" },
+      { label: "GitHub", href: "https://github.com/trentderosa/LCO-Junk-Removal" },
+    ],
+  },
+  {
+    title: "Local AI Coding Agent",
+    summary:
+      "Multi-agent Claude Code workflow on macOS with a lead agent delegating to dedicated coder, reviewer, tester, tutor, and explorer agents.",
+  },
+];
+
+export const education = [
+  {
+    school: "James Madison University",
+    degree: "B.S. Computer Science, Data Analytics minor",
+    details: "Expected May 2028, 3.52 GPA, Spring 2026 Dean’s List",
+  },
+  {
+    school: "Methodist University",
+    degree: "B.S. Information Technology",
+    details: "Aug 2024 – May 2025, 3.87 GPA",
+  },
+];
+
+export const certifications = ["Azure Fundamentals (AZ-900)", "PCEP", "DataOps Fundamentals"];

@@ -1,0 +1,8 @@
+{
+  "repository": "trentderosa/Personal-Portfolio",
+  "base_branch": "main",
+  "coder_model": "gpt-6.3-astra",
+  "reviewer_model": "gpt-6.2-sol",
+  "required_checks": ["Readiness helper tests"],
+  "require_github_approval": true
+}
