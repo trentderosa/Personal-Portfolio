@@ -1,17 +1,28 @@
 import type { Project } from "../project";
 
+const liveUrl = "https://cortex-engine.com";
+const repoUrl = "https://github.com/trentderosa/gpt-project";
+
 export default {
   slug: "cortex-engine",
   title: "Cortex Engine + Local Cortex",
   summary:
     "Local-first AI workspace with source-only document citations and an autonomous local coding agent running in a loop inside its own offline Linux VM on Apple Silicon.",
+  liveUrl,
+  repoUrl,
+  demoVideo: {
+    src: "/demos/cortex-local.mp4",
+    label: "Watch Local Cortex Demo",
+    caption: "Local Cortex on Apple Silicon, from the UI to the offline Linux VM coding loop.",
+    note: "This demo runs locally. The hosted app uses the opt-in hosted mode.",
+  },
   stack: [
     "Ollama", "Render", "Supabase Postgres", "Stripe", "Linux",
     "Apple container runtime", "qwen4:35b-a3b", "gemma4:31b", "pytest", "ruff",
   ],
   links: [
-    { label: "Website", href: "https://cortex-engine.com" },
-    { label: "GitHub", href: "https://github.com/trentderosa/gpt-project" },
+    { label: "Website", href: liveUrl },
+    { label: "GitHub", href: repoUrl },
   ],
   built: [
     "Cortex Engine uses sources-only retrieval-augmented generation (RAG). Answers include clickable page and slide citations. The system refuses prompt injections.",

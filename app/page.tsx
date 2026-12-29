@@ -3,30 +3,30 @@ import { projects } from "@/content/projects";
 import {
   bio, certifications, education, experience, moreProjects, name, profileLinks, subtitle,
 } from "@/content/site";
+import ProjectPlate from "./project-plate";
 import Illustration from "./illustration";
 import { Links, PrivateRepo } from "./links";
 
 function SelectedWork() {
   return (
     <section id="work" className="home-section">
-      <h2>Selected Work</h2>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="section-title">
+        <h2>Selected Work</h2>
+        <span className="label">Flagship Case Studies</span>
+      </div>
+      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-y-16">
         {projects.map((project, index) => (
           <article key={project.slug} className="project-card">
-            <div aria-hidden="true" className="mb-5 flex items-center justify-between text-accent">
-              <span className="font-mono text-sm font-semibold tracking-wide">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" strokeWidth="1.8" />
-              </svg>
-            </div>
-            <h3 className="text-xl sm:text-2xl">
+            <ProjectPlate slug={project.slug} index={index} />
+            <h3 className="mt-5 flex items-start justify-between gap-3">
               <Link href={`/projects/${project.slug}/`} className="after:absolute after:inset-0">
                 {project.title}
               </Link>
+              <svg aria-hidden="true" className="arrow mt-1 shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
             </h3>
-            <p className="mt-3 grow">{project.summary}</p>
+            <p className="mt-2 grow text-pretty">{project.summary}</p>
             {project.links && <div className="mt-5 text-sm"><Links links={project.links} /></div>}
             {project.privateRepo && <div className="mt-5 text-sm"><PrivateRepo /></div>}
           </article>
@@ -40,11 +40,11 @@ function Experience() {
   return (
     <section id="experience" className="home-section">
       <h2>Experience Timeline</h2>
-      <ol className="ml-1.5 border-l border-line">
+      <ol className="timeline">
         {experience.map(({ title, dates, description }) => (
-          <li key={title} className="relative grid gap-2 pb-10 pl-6 last:pb-0 sm:pl-9 md:grid-cols-[13rem_1fr]">
-            <span aria-hidden="true" className="absolute top-2 -left-1.5 size-3 rounded-full bg-accent" />
-            <span className="pt-0.5 text-sm font-medium text-accent">{dates}</span>
+          <li key={title} className="relative grid gap-3 pb-12 pl-6 last:pb-0 sm:pl-9 md:grid-cols-[14rem_1fr]">
+            <span aria-hidden="true" className="marker" />
+            <span className="pt-1 font-mono text-sm text-accent">{dates}</span>
             <div>
               <h3>{title}</h3>
               <p className="mt-2">{description}</p>
@@ -58,11 +58,11 @@ function Experience() {
 
 function MoreProjects() {
   return (
-    <section className="home-section">
+    <section className="home-section more">
       <h2>More Projects</h2>
       <div className="grid gap-8 md:grid-cols-2 md:gap-12">
         {moreProjects.map(({ title, summary, links }) => (
-          <article key={title}>
+          <article key={title} className="border-t border-line pt-5">
             <h3>{title}</h3>
             <p className="mt-2 mb-4">{summary}</p>
             {links && <Links links={links} />}
@@ -99,12 +99,12 @@ function Education() {
 export default function Home() {
   return (
     <>
-      <section className="grid items-center gap-8 py-14 md:grid-cols-[1.65fr_1fr] lg:gap-14 lg:py-16">
+      <section className="hero">
         <div>
-          <h1 className="text-[clamp(2.75rem,7.1vw,5.25rem)]">{name}</h1>
-          <p className="mt-5 text-lg font-medium text-pretty text-ink sm:text-xl">{subtitle}</p>
+          <h1>{name}</h1>
+          <p className="mt-6 text-lg font-medium text-pretty text-ink lg:text-xl">{subtitle}</p>
           <p className="mt-4 text-pretty sm:text-lg">{bio}</p>
-          <div className="mt-6"><Links links={profileLinks} /></div>
+          <div className="mt-7"><Links links={profileLinks} /></div>
         </div>
         <Illustration />
       </section>

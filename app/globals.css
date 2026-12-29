@@ -1,65 +1,145 @@
 @import "tailwindcss" source(none);
 @source "./";
 
-@theme {
-  --color-ink: #111b30;
-  --color-muted: #48566b;
-  --color-accent: #1a52cf;
-  --color-line: #d9e1eb;
-  --color-tint: #eef4ff;
+@theme inline {
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --display: Georgia, "Times New Roman", serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) { color-scheme: dark; }
+  }
+
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  /* Keep system and manual themes on the same palette. */
+  :root {
+    --paper: light-dark(#faf9f5, #141a19);
+    --ink: light-dark(#182421, #f5f3e9);
+    --muted: light-dark(#505955, #bdc6c0);
+    --accent: light-dark(#ad381b, #ff9874);
+    --signal: light-dark(#ee582b, #ff855b);
+    --line: light-dark(#cfd2c9, #3d4743);
+    --tint: light-dark(#efefe8, #202a27);
+  }
+
   body {
-    @apply bg-[#fbfcfe] font-sans text-ink antialiased;
+    @apply font-sans text-ink antialiased;
+    background: var(--paper);
   }
 
-  h1 {
-    @apply font-bold tracking-[-0.055em] text-balance;
+  h1, h2 {
+    font-family: var(--display);
+    font-weight: 400;
     line-height: 1.08;
+    letter-spacing: -.047em;
+    text-wrap: balance;
   }
 
-  h2 {
-    @apply text-3xl font-semibold tracking-[-0.04em] sm:text-4xl;
-  }
-
-  h3 {
-    @apply text-lg font-semibold tracking-tight text-pretty;
-  }
-
-  p {
-    @apply text-muted;
-    line-height: 1.65;
-  }
-
-  a:hover {
-    @apply text-accent;
-  }
-
-  a:focus-visible {
-    @apply rounded-sm outline-2 outline-offset-4 outline-accent;
-  }
+  h2 { font-size: clamp(2.1rem, 4vw, 3.25rem); }
+  h3 { @apply text-xl leading-snug font-semibold tracking-tight text-pretty; }
+  p { @apply text-muted; line-height: 1.65; }
+  a:hover, button:hover { @apply text-accent; }
+  :focus-visible { @apply rounded-sm outline-2 outline-offset-4 outline-accent; }
+  ::selection { color: var(--paper); background: var(--accent); }
 }
 
 @layer components {
-  .home-section {
-    @apply border-t border-line py-11 sm:py-14;
+  .masthead { @apply py-4 sm:py-6; }
+  .wordmark {
+    font: bold 2rem/1 var(--display);
+    letter-spacing: -.085em;
+  }
+  .theme-toggle {
+    @apply ml-3 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-line sm:ml-9 sm:size-10;
+  }
+  .sun { display: none; }
+  [data-theme="dark"] .moon { display: none; }
+  [data-theme="dark"] .sun { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .moon { display: none; }
+    :root:not([data-theme]) .sun { display: block; }
   }
 
-  .home-section h2 {
-    @apply mb-7 sm:mb-9;
+  .hero {
+    @apply grid items-center gap-8 py-12 md:grid-cols-[1.4fr_1fr] md:py-16 lg:gap-14 lg:py-20;
   }
-
-  .project-card {
-    @apply relative flex flex-col rounded-xl border border-line bg-white p-6 sm:p-8;
-    @apply hover:border-accent focus-within:border-accent motion-safe:transition-colors;
+  .hero h1 { font-size: clamp(3rem, 13vw, 6.75rem); line-height: 1; }
+  .assembly { @apply hidden w-full md:block; }
+  @media (min-width: 48rem) {
+    .hero h1 { font-size: clamp(4rem, 8.2vw, 6.75rem); }
   }
+  .home-section { @apply border-t border-line py-12 sm:py-16 lg:py-20; }
+  .home-section > h2, .section-title { @apply mb-8 sm:mb-11; }
+  .section-title { @apply flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2; }
+  .label { @apply font-mono text-xs leading-5 font-medium tracking-[.105em] text-muted uppercase; }
+  .project-card { @apply relative flex flex-col; }
+  .project-card h3 { @apply text-[1.375rem] tracking-[-.035em] lg:text-[1.65rem]; }
+  .project-card:has(h3 a:is(:hover, :focus-visible)) .arrow { color: var(--accent); }
+  .plate {
+    --plate: light-dark(#f6e4d8, #382822);
+    --drawing: light-dark(#a23d1c, #ffac86);
+    @apply relative overflow-hidden rounded-lg;
+    background-color: var(--plate);
+    color: var(--drawing);
+  }
+  .plate[data-project="trading-bot"] {
+    --plate: light-dark(#dceae3, #1d322f);
+    --drawing: light-dark(#226054, #97d7bd);
+  }
+  .plate[data-project="client-ai-systems"] {
+    --plate: light-dark(#e0e7f0, #252d3d);
+    --drawing: light-dark(#3b547d, #a3c3f6);
+  }
+  .plate[data-project="simmer"] {
+    --plate: light-dark(#f4eacc, #362f20);
+    --drawing: light-dark(#88551a, #efc77e);
+  }
+  .plate svg { width: 100%; }
+  .timeline { @apply ml-1 max-w-[1020px]; }
+  .timeline > li:not(:last-child)::before {
+    content: "";
+    @apply absolute top-3 bottom-[-.75rem] border-l border-line;
+  }
+  .marker { @apply absolute top-2.5 -left-1 size-[9px] rounded-full bg-accent; }
 
+  .case-study { @apply py-10 sm:py-16; }
+  .case-study h1 { @apply mt-10 mb-7 sm:mt-14; font-size: clamp(2.75rem, 6vw, 4.75rem); }
+  .action {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line px-5 text-sm font-semibold hover:border-accent;
+  }
+  .action.primary { background: var(--ink); color: var(--paper); }
+  .action.primary:hover { background: var(--accent); border-color: var(--accent); }
+  .metadata { @apply mt-10 flex flex-col gap-6 border-y border-line py-6 md:flex-row md:gap-12; }
+  .metadata li:not(:has(a)) { @apply rounded border border-line bg-tint px-2.5 py-1 font-mono text-[13px]; }
   .case-section {
-    @apply space-y-4 border-t border-line py-7;
+    @apply grid items-start gap-5 py-10 md:grid-cols-[15rem_1fr] md:gap-10 md:py-14 lg:grid-cols-[17rem_1fr];
   }
+  .case-section h2 { @apply text-[1.65rem] leading-tight tracking-[-.035em] lg:text-3xl; }
+  .case-section p { @apply text-base leading-[1.75] text-ink sm:text-lg; }
+  .callout {
+    @apply rounded-r-lg border-l-[3px] border-accent bg-tint px-5 py-7 sm:px-7 sm:py-9;
+  }
+  .demo { @apply mt-10 scroll-mt-8; }
+  .demo video { @apply aspect-video w-full rounded-xl border border-line bg-black; }
+  .demo figcaption { @apply mt-4 space-y-1; }
+}
 
-  .case-section h2 {
-    @apply text-2xl tracking-tight;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button { transition: color .18s, background-color .18s, border-color .18s; }
+  .plate svg, .arrow { transition: transform .35s ease-out; }
+  .project-card:has(h3 a:is(:hover, :focus-visible)) .plate svg { transform: scale(1.04); }
+  .project-card:has(h3 a:is(:hover, :focus-visible)) .arrow { transform: translateX(4px); }
+  .processor { animation: assemble .85s ease-out; }
+  @keyframes assemble { from { transform: translateY(18px); } }
 }

@@ -36,3 +36,16 @@ server with `npm run dev` or run `npm run build` to export the site to `out/`.
   runs on pushes to `main` or manual dispatch. It reads the Pages base path
   automatically for both `Personal-Portfolio` and `trentderosa.github.io`.
 
+
+### Case study demos
+
+Add a recording to `public/demos/` and rebuild. The configured filenames are
+`cortex-local.mp4`, `trading-bot.mp4`, and `simmer.mp4`. An absent or empty
+file hides the player and watch link. Use a browser-compatible MP4 with
+on-screen descriptions for muted viewing.
+
+For another project, add `demoVideo` with a `src` such as `/demos/example.mp4`
+and a watch-link `label`. Optional fields include a local `poster` path under
+`/demos/`, a `caption`, and a `note`. Omit the Pages base path. Use `liveUrl`
+for a hosted app and `repoUrl` for a public repository. Keep a mock-mode
+demo in `links` with a descriptive label.

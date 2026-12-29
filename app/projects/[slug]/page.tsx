@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
+import DemoVideo, { resolveDemo } from "../../demo-video";
 import { Links, PrivateRepo } from "../../links";
 
 export function generateStaticParams() {
@@ -22,47 +23,70 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const project = await getProject(params);
+  const demo = resolveDemo(project.demoVideo);
+  const links = [...(project.links ?? [])];
+  if (project.repoUrl && !links.some(({ href }) => href === project.repoUrl)) {
+    links.push({ label: "Repository", href: project.repoUrl });
+  }
   const sections = [
     { title: "The Problem", paragraphs: project.problem },
     { title: "What I Built", paragraphs: project.built },
-    { title: "Architecture/Tradeoffs", paragraphs: project.architecture },
+    { title: "Architecture/Tradeoffs", paragraphs: project.architecture, callout: true },
     { title: "Results", paragraphs: project.results },
   ];
 
   return (
-    <article className="mx-auto max-w-3xl py-10 sm:py-16">
-      <Link href="/#work" className="font-medium text-accent hover:underline">
+    <article className="case-study mx-auto max-w-[960px]">
+      <Link href="/#work" className="text-sm font-medium text-accent hover:underline">
         ← Selected Work
       </Link>
-      <h1 className="my-10 text-4xl sm:text-6xl">{project.title}</h1>
-      <section className="case-section">
-        <h2>Summary</h2>
-        <p className="text-lg sm:text-xl">{project.summary}</p>
+      <h1>{project.title}</h1>
+      <section>
+        <h2 className="label">Summary</h2>
+        <p className="mt-2 max-w-[66ch] text-lg text-pretty sm:text-xl">{project.summary}</p>
       </section>
-      {project.stack && project.stack.length > 0 && (
-        <section className="case-section">
-          <h2>Stack</h2>
-          <ul className="flex flex-wrap gap-2">
-            {project.stack.map((item) => (
-              <li key={item} className="rounded bg-tint px-2.5 py-1 text-sm font-medium">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
+      {(project.liveUrl || demo) && (
+        <div className="mt-7 flex flex-wrap gap-3">
+          {project.liveUrl && (
+            <a className="action primary" href={project.liveUrl}>
+              Try Live Hosted App <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {demo && (
+            <a className="action" href="#demo">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14">
+                <path fill="currentColor" d="M2 1v12l10-6z" />
+              </svg>
+              {demo.label}
+            </a>
+          )}
+        </div>
       )}
-      {(project.links?.length || project.privateRepo) && (
-        <section className="case-section">
-          <h2>Links</h2>
-          {project.links && <Links links={project.links} />}
-          {project.privateRepo && <PrivateRepo />}
-        </section>
-      )}
-      {sections.map(({ title, paragraphs }) =>
+      <div className="metadata">
+        {!!project.stack?.length && (
+          <section className="grow">
+            <h2 className="label">Stack</h2>
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {project.stack.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+        )}
+        {(links.length > 0 || project.privateRepo) && (
+          <section className="shrink-0 space-y-3 text-sm">
+            <h2 className="label">Links</h2>
+            {links.length > 0 && <Links links={links} />}
+            {project.privateRepo && <PrivateRepo />}
+          </section>
+        )}
+      </div>
+      {demo && <DemoVideo demo={demo} />}
+      {sections.map(({ title, paragraphs, callout }) =>
         paragraphs?.length ? (
-          <section key={title} className="case-section">
+          <section key={title} className={callout ? "case-section callout" : "case-section"}>
             <h2>{title}</h2>
-            {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <div className="space-y-4">
+              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
           </section>
         ) : null,
       )}
