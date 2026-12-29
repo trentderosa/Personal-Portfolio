@@ -33,7 +33,7 @@
   }
 
   body {
-    @apply font-sans text-ink antialiased;
+    @apply isolate font-sans text-ink antialiased;
     background: var(--paper);
   }
 
@@ -139,29 +139,21 @@
   .demo video { @apply aspect-video w-full rounded-xl border border-line bg-black; }
   .demo figcaption { @apply mt-4 space-y-1; }
 
-  .blueprint-exit {
+  .skyline {
+    @apply pointer-events-none fixed inset-0 -z-10 flex items-end justify-center overflow-hidden;
+    color: light-dark(#444, #ddd);
+    opacity: .16;
+  }
+  .skyline svg {
+    width: max(100%, min(180vw, 115vh));
+    max-height: 92vh;
+    flex: none;
+    fill: var(--paper);
+    stroke: currentColor;
+    stroke-linejoin: round;
+  }
+  .skyline-exit {
     @apply fixed right-4 bottom-4 z-10 cursor-pointer rounded-full border border-line px-4 py-2 font-mono text-xs sm:right-8 sm:bottom-8;
-    background: var(--paper);
-  }
-  body:has(.blueprint-exit) {
-    --rule: color-mix(in srgb, var(--ink) 6%, transparent);
-    background-image:
-      linear-gradient(to right, var(--rule) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: center top;
-    counter-reset: drawing;
-  }
-  body:has(.blueprint-exit) :is(.hero, .home-section, .case-section, .project-card, .more article) {
-    outline: 1px solid var(--line);
-  }
-  body:has(.blueprint-exit) :is(.hero, .home-section, .case-section) {
-    position: relative;
-    counter-increment: drawing;
-  }
-  body:has(.blueprint-exit) :is(.hero, .home-section, .case-section)::before {
-    content: "+ " counter(drawing, decimal-leading-zero) " ─" / "";
-    @apply pointer-events-none absolute top-0 right-3 -translate-y-1/2 px-1 font-mono text-[11px] text-muted;
     background: var(--paper);
   }
 }

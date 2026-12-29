@@ -1,8 +1,9 @@
 import type { SiteLink } from "./project";
 
 export const name = "Trent DeRosa";
+const consultingRole = "Breakaway — AI Engineer (Independent Consultant)";
 export const subtitle =
-  "Computer Science & Data Analytics at James Madison University · Incoming Full Stack Engineer Intern at Greystone · AI Engineer (Independent Consultant)";
+  `Computer Science & Data Analytics at James Madison University · Incoming Full Stack Engineer Intern at Greystone · ${consultingRole}`;
 export const bio =
   "I build cloud, enterprise, and local systems — from backend services and data pipelines to AI agents and client apps that actually ship.";
 
@@ -29,7 +30,7 @@ export const profileLinks: SiteLink[] = [
 
 export const experience = [
   {
-    title: "AI Engineer (Independent Consultant)",
+    title: consultingRole,
     dates: "Sept 2026 – Present",
     description:
       "Building custom AI agents and applications for SMB clients, running discovery calls and live demos, and scoping solutions directly with stakeholders.",

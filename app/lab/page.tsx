@@ -13,28 +13,35 @@ export default function Lab() {
       <section className="case-section border-t border-line">
         <h2>Local AI Setup</h2>
         <p>
-          I run local models on Apple Silicon with Ollama. I use <code>qwen4:35b-a3b</code> for
-          coding in Local Cortex and <code>gemma4:31b</code> for independent review of that
-          code. Simmer uses <code>llama3.2</code>. I also run a multi-agent Claude Code
-          workflow on macOS.
+          On macOS, I use Claude Code, Codex, and Cursor for multi-agent workflows.
+          I also run local models with Ollama on Apple Silicon for projects like
+          Local Cortex and Simmer.
         </p>
       </section>
       <section className="case-section border-t border-line">
         <h2>How This Site Is Built</h2>
         <p>
           I built this site with the Next.js App Router, TypeScript, and Tailwind CSS.
-          GitHub Pages serves the static export. My Cursor + Codex workflow pairs
-          implementation by <code>gpt-6.3-astra</code> with independent review
-          by <code>gpt-6.2-sol</code> and automated PR readiness checks.
+          In my Codex workflow, a coder implements changes, an independent reviewer
+          checks the diff, and a researcher investigates blockers. I run automated
+          PR readiness checks before merging. GitHub Actions deploys the static
+          export to GitHub Pages.
         </p>
       </section>
       <section className="case-section border-t border-line">
         <h2>On the Bench Next</h2>
-        <p>
-          I plan to add C and Java sandboxes and a watchable VM desktop to Local Cortex
-          and expand the ETF universe for my paper trading research engine. I’ll return
-          to Greystone in Summer 2027 as a Full Stack Engineer Intern.
-        </p>
+        <div className="space-y-4">
+          <p>
+            I’m continually testing and refining Local Cortex so I can use it as
+            my daily local AI workspace, from planning through implementation and review.
+          </p>
+          <p>
+            I’m extending paper-trading validation for my Algorithmic Trading Bot.
+            My goal is to start trading with live capital by April 2027, only if
+            the strategy holds up in testing.
+          </p>
+          <p>I’ll return to Greystone in Summer 2027 as a Full Stack Engineer Intern.</p>
+        </div>
       </section>
     </article>
   );
