@@ -39,17 +39,21 @@ export default function Illustration() {
         ))}
       </g>
       <path d="M60 304 220 224l160 80-160 80Z" fill="url(#hatch)" opacity=".38" />
-      <use href="#board" y="194" />
-      <g transform="matrix(1 .5 -1 .5 220 194)">
-        <use href="#circuit" />
-        <rect x="34" y="34" width="92" height="92" fill="var(--tint)" />
-        <rect x="40" y="40" width="80" height="80" fill="url(#hatch)" />
+      <g className="board">
+        <use href="#board" y="194" />
+        <g transform="matrix(1 .5 -1 .5 220 194)">
+          <use href="#circuit" />
+          <rect x="34" y="34" width="92" height="92" fill="var(--tint)" />
+          <rect x="40" y="40" width="80" height="80" fill="url(#hatch)" />
+        </g>
       </g>
-      <use href="#board" y="118" />
-      <g transform="matrix(1 .5 -1 .5 220 118)">
-        <rect width="160" height="160" fill="url(#grid)" />
-        <rect x="24" y="24" width="112" height="112" fill="var(--paper)" />
-        <rect x="31" y="31" width="98" height="98" fill="url(#hatch)" />
+      <g className="substrate">
+        <use href="#board" y="118" />
+        <g transform="matrix(1 .5 -1 .5 220 118)">
+          <rect width="160" height="160" fill="url(#grid)" />
+          <rect x="24" y="24" width="112" height="112" fill="var(--paper)" />
+          <rect x="31" y="31" width="98" height="98" fill="url(#hatch)" />
+        </g>
       </g>
       <g stroke="var(--signal)" strokeDasharray="3 4">
         <path d="M100 84v114M340 84v114M220 144v114" />

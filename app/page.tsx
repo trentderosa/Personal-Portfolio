@@ -5,6 +5,7 @@ import {
   bio, certifications, education, experience, moreProjects, name, profileLinks, subtitle,
 } from "@/content/site";
 import ProjectPlate from "./project-plate";
+import ChipLink from "./chip-link";
 import Illustration from "./illustration";
 import { Links, PrivateRepo } from "./links";
 import { resolveDemo } from "./demo-video";
@@ -121,7 +122,7 @@ export default function Home() {
           <p className="mt-4 text-pretty sm:text-lg">{bio}</p>
           <div className="mt-7"><Links links={profileLinks} /></div>
         </div>
-        <Illustration />
+        <ChipLink><Illustration /></ChipLink>
       </section>
       <SelectedWork />
       <Experience />

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
 import DemoVideo, { resolveDemo } from "../../demo-video";
-import { Links, PrivateRepo } from "../../links";
+import { Links, linkTarget, PrivateRepo } from "../../links";
 
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
       {(project.liveUrl || demo) && (
         <div className="mt-7 flex flex-wrap gap-3">
           {project.liveUrl && (
-            <a className="action primary" href={project.liveUrl}>
+            <a className="action primary" href={project.liveUrl} {...linkTarget(project.liveUrl)}>
               Try Live Hosted App <span aria-hidden="true">↗</span>
             </a>
           )}

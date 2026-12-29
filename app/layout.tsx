@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { bio, name } from "@/content/site";
 import ThemeToggle from "./theme-toggle";
+import Wordmark from "./wordmark";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,9 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body id="top" className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-14">
         <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
         <header className="masthead flex items-center border-b border-line">
-          <Link href="/" aria-label={`${name} home`} className="wordmark">
-            TD<span className="text-accent">.</span>
-          </Link>
+          <Wordmark name={name} />
           <nav aria-label="Main" className="ml-auto flex gap-3 text-[13px] font-medium sm:gap-9 sm:text-[15px]">
             <Link href="/#work">Work</Link>
             <Link href="/#experience">Experience</Link>
