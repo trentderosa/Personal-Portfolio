@@ -1,16 +1,24 @@
 import type { Project } from "../project";
+const repoUrl = "https://github.com/trentderosa/Ai-Club-Simmer";
 
 export default {
   slug: "simmer",
   title: "Simmer — JMU AI Club",
   summary:
     '“Duolingo of cooking” mobile/web app built with a student team; I owned the AI and personalization backend (Express, local Ollama, Supabase).',
+  repoUrl,
+  demoVideo: {
+    src: "/demos/simmer.mp4",
+    label: "Watch Simmer Demo",
+    caption: "The live AI backend runs llama3.2 locally through Ollama.",
+    note: "The GitHub Pages demo runs in mock mode.",
+  },
   stack: [
     "Express", "Ollama", "llama3.2", "Expo", "React Native",
     "Supabase Postgres", "GitHub Actions", "GitHub Pages",
   ],
   links: [
-    { label: "GitHub", href: "https://github.com/trentderosa/Ai-Club-Simmer" },
+    { label: "GitHub", href: repoUrl },
     { label: "Mock-mode demo", href: "https://trentderosa.github.io/Ai-Club-Simmer/" },
   ],
   built: [

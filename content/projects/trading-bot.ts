@@ -5,6 +5,12 @@ export default {
   title: "Algorithmic Paper Trading Bot",
   summary:
     "Deterministic, no-lookahead backtesting and automated Alpaca paper-trading system with fail-closed risk gates and a React/FastAPI monitoring dashboard.",
+  demoVideo: {
+    src: "/demos/trading-bot.mp4",
+    label: "Watch Dashboard Demo",
+    caption: "A walkthrough of the local monitoring dashboard and Alpaca Paper metrics.",
+    note: "The dashboard runs locally and is read-only. The Alpaca adapter supports paper trading only.",
+  },
   stack: ["Alpaca", "SQLite", "FastAPI", "React", "TypeScript", "Vite", "GitHub Actions"],
   privateRepo: true,
   built: [

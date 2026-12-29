@@ -1,5 +1,13 @@
 export type SiteLink = { label: string; href: string };
 
+export type ProjectDemo = {
+  src: string;
+  poster?: string;
+  label: string;
+  caption?: string;
+  note?: string;
+};
+
 // Copy a file in projects/, give it a unique URL slug, then register it in
 // projects/index.ts. Leave out any sections without verified content.
 export type Project = {
@@ -8,6 +16,9 @@ export type Project = {
   summary: string;
   stack?: string[];
   links?: SiteLink[];
+  demoVideo?: ProjectDemo;
+  liveUrl?: string;
+  repoUrl?: string;
   privateRepo?: boolean;
   problem?: string[];
   built?: string[];
