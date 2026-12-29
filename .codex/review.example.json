@@ -1,0 +1,12 @@
+{
+  "repository": "trentderosa/Personal-Portfolio",
+  "base_branch": "main",
+  "pr_number": 0,
+  "head_sha": "REPLACE_WITH_REVIEWED_HEAD_SHA",
+  "base_sha": "REPLACE_WITH_REVIEWED_BASE_SHA",
+  "coder_model": "gpt-6.3-astra",
+  "reviewer_model": "gpt-6.2-sol",
+  "verdict": "BLOCKED",
+  "findings": ["Template only; no independent review has taken place."],
+  "summary": "Replace only with the actual independent review result."
+}

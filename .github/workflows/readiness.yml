@@ -1,0 +1,27 @@
+name: PR readiness
+"on":
+  pull_request:
+    branches: [main]
+    # Add a label manually after GitHub refreshes the PR merge commit.
+    types: [opened, synchronize, reopened, labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  readiness:
+    name: Readiness helper tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the PR merge checkout
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          parents=$(git cat-file -p HEAD | sed -n '/^$/q; s/^parent //p')
+          test "$parents" = "$(printf '%s\n%s' "$BASE_SHA" "$HEAD_SHA")"
+      - run: python3 -B -m unittest discover -s tests -v

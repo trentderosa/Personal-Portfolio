@@ -1,0 +1,11 @@
+---
+description: Branch, verify, and open a PR for every change
+alwaysApply: true
+---
+
+For every code or content change in this repository:
+1. Never commit directly to `main`. Create a descriptive feature branch first (e.g. `feat/...`, `fix/...`, `ui/...`).
+2. Run local checks before committing (`npm run build` and `python3 -B -m unittest discover -s tests -v`).
+3. Commit with a clear message, push the branch, and open a pull request targeting `main` via `gh pr create` with a short summary and verification results.
+4. Wait for GitHub Actions checks on the PR (`gh pr checks --watch`) and fix any failures on the same branch.
+5. Stop after checks pass and wait for independent review and Trent's approval. Never merge PRs yourself.
