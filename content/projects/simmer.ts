@@ -9,9 +9,9 @@ export default {
   repoUrl,
   demoVideo: {
     src: "/demos/simmer.mp4",
-    label: "Watch Simmer Demo",
-    caption: "The live AI backend runs llama3.2 locally through Ollama.",
-    note: "The GitHub Pages demo runs in mock mode.",
+    poster: "/demos/simmer-poster.jpg",
+    label: "Watch Local Demo",
+    caption: "Simmer’s live AI and personalization backend runs locally with Ollama (llama3.2), so I recorded this walkthrough instead of hosting the backend online.",
   },
   stack: [
     "Express", "Ollama", "llama3.2", "Expo", "React Native",
@@ -19,7 +19,6 @@ export default {
   ],
   links: [
     { label: "GitHub", href: repoUrl },
-    { label: "Mock-mode demo", href: "https://trentderosa.github.io/Ai-Club-Simmer/" },
   ],
   built: [
     "Our JMU AI Club team built a cooking app with a 10-dish Weeknight basics path, XP, badges, check-ins, and Cook anything.",
@@ -27,7 +26,7 @@ export default {
   ],
   architecture: [
     "The AI backend uses Express and runs llama3.2 locally through Ollama.",
-    "The team app uses Expo and React Native, Supabase Postgres with migrations and row-level security, and GitHub Actions for CI. The GitHub Pages demo runs in mock mode.",
+    "The team app uses Expo and React Native, Supabase Postgres with migrations and row-level security, and GitHub Actions for CI.",
   ],
   results: ["The team gave a live club demo on November 30, 2026."],
 } satisfies Project;
