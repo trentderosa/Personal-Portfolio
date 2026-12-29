@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Project } from "@/content/project";
 import { projects } from "@/content/projects";
 import {
   bio, certifications, education, experience, moreProjects, name, profileLinks, subtitle,
@@ -6,6 +7,20 @@ import {
 import ProjectPlate from "./project-plate";
 import Illustration from "./illustration";
 import { Links, PrivateRepo } from "./links";
+import { resolveDemo } from "./demo-video";
+
+function ProjectCardLinks({ project }: { project: Project }) {
+  const links = [...(project.links ?? [])];
+  const demo = resolveDemo(project.demoVideo);
+  if (demo) {
+    links.push({
+      label: demo.label,
+      href: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/projects/${project.slug}/#demo`,
+    });
+  }
+  if (!links.length) return null;
+  return <div className="mt-5 text-sm"><Links links={links} /></div>;
+}
 
 function SelectedWork() {
   return (
@@ -27,7 +42,7 @@ function SelectedWork() {
               </svg>
             </h3>
             <p className="mt-2 grow text-pretty">{project.summary}</p>
-            {project.links && <div className="mt-5 text-sm"><Links links={project.links} /></div>}
+            <ProjectCardLinks project={project} />
             {project.privateRepo && <div className="mt-5 text-sm"><PrivateRepo /></div>}
           </article>
         ))}
