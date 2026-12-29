@@ -73,8 +73,14 @@
   .hero {
     @apply grid items-center gap-8 py-12 md:grid-cols-[1.4fr_1fr] md:py-16 lg:gap-14 lg:py-20;
   }
-  .hero h1 { font-size: clamp(3rem, 13vw, 6.75rem); line-height: 1; }
-  .assembly { @apply hidden w-full md:block; }
+  .hero h1 { font-size: 13vw; line-height: 1; }
+  .assembly { @apply w-full; }
+  @media (width < 48rem) {
+    .hero { grid-template-columns: 1fr 16vw; gap: 0 .5rem; }
+    .hero > div { display: contents; }
+    .hero > div > :not(h1) { grid-column: 1 / -1; }
+    .chip-link { grid-area: 1 / 2; }
+  }
   @media (min-width: 48rem) {
     .hero h1 { font-size: clamp(4rem, 8.2vw, 6.75rem); }
   }
@@ -132,6 +138,32 @@
   .demo { @apply mt-10 scroll-mt-8; }
   .demo video { @apply aspect-video w-full rounded-xl border border-line bg-black; }
   .demo figcaption { @apply mt-4 space-y-1; }
+
+  .blueprint-exit {
+    @apply fixed right-4 bottom-4 z-10 cursor-pointer rounded-full border border-line px-4 py-2 font-mono text-xs sm:right-8 sm:bottom-8;
+    background: var(--paper);
+  }
+  body:has(.blueprint-exit) {
+    --rule: color-mix(in srgb, var(--ink) 6%, transparent);
+    background-image:
+      linear-gradient(to right, var(--rule) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center top;
+    counter-reset: drawing;
+  }
+  body:has(.blueprint-exit) :is(.hero, .home-section, .case-section, .project-card, .more article) {
+    outline: 1px solid var(--line);
+  }
+  body:has(.blueprint-exit) :is(.hero, .home-section, .case-section) {
+    position: relative;
+    counter-increment: drawing;
+  }
+  body:has(.blueprint-exit) :is(.hero, .home-section, .case-section)::before {
+    content: "+ " counter(drawing, decimal-leading-zero) " ─" / "";
+    @apply pointer-events-none absolute top-0 right-3 -translate-y-1/2 px-1 font-mono text-[11px] text-muted;
+    background: var(--paper);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -141,5 +173,9 @@
   .project-card:has(h3 a:is(:hover, :focus-visible)) .plate svg { transform: scale(1.04); }
   .project-card:has(h3 a:is(:hover, :focus-visible)) .arrow { transform: translateX(4px); }
   .processor { animation: assemble .85s ease-out; }
+  .assembly :is(.processor, .substrate, .board) { transition: translate .35s ease-out; }
+  .chip-link:hover .processor { translate: 0 -8px; }
+  .chip-link:hover .substrate { translate: 0 -2px; }
+  .chip-link:hover .board { translate: 0 4px; }
   @keyframes assemble { from { transform: translateY(18px); } }
 }

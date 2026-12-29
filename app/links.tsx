@@ -1,11 +1,17 @@
 import type { SiteLink } from "@/content/project";
 
+export function linkTarget(href: string) {
+  if (/^https?:\/\//i.test(href) || (href.startsWith("/") && href.endsWith(".pdf"))) {
+    return { target: "_blank", rel: "noopener noreferrer" };
+  }
+}
+
 export function Links({ links }: { links: SiteLink[] }) {
   return (
     <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold text-accent">
       {links.map(({ label, href }) => (
         <li key={label}>
-          <a href={href} className="relative inline-flex items-center gap-1 hover:underline">
+          <a href={href} {...linkTarget(href)} className="relative inline-flex items-center gap-1 hover:underline">
             {label}
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" strokeWidth="1.6" />
