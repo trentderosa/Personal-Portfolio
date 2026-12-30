@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { bio, name } from "@/content/site";
+import { CommandPalette, CommandPaletteTrigger } from "./command-palette";
 import ThemeToggle from "./theme-toggle";
 import VirginiaClock from "./virginia-clock";
 import Wordmark from "./wordmark";
@@ -55,8 +56,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="grid grid-cols-2 items-center gap-y-2 border-t border-line py-8 text-sm text-muted sm:grid-cols-[1fr_auto_1fr]">
           <span>{name}</span>
           <VirginiaClock />
-          <a href="#top" className="justify-self-end">Back to top ↑</a>
+          <span className="inline-flex items-center justify-self-end gap-3">
+            <CommandPaletteTrigger />
+            <a href="#top">Back to top ↑</a>
+          </span>
         </footer>
+        <CommandPalette />
       </body>
     </html>
   );
