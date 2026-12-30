@@ -9,6 +9,7 @@ export default {
     "TypeScript", "React", "Next.js", "Python", "OpenAI", "REST APIs",
     "AI Agents", "Workflow Automation",
   ],
+  builtTitle: "What I Do",
   built: [
     "I lead discovery calls with stakeholders to understand how their teams work and agree on what to build. I turn those ideas into interactive proofs of concept and run live demos so teams can try the workflow and refine the scope.",
     "I also set up and roll out business and enterprise AI accounts for client teams. I help clients write practical policies for when to use AI and what information staff can share.",

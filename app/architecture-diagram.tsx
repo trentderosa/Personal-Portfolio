@@ -4,11 +4,7 @@ import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { Architecture, DiagramTone } from "@/content/project";
 import styles from "./architecture-diagram.module.css";
 
-const controls = {
-  cortex: ["Local Cortex (Apple Silicon)", "Public / Hosted (cortex-engine.com)"],
-  trading: ["Normal Run", "Simulate Halt"],
-  simmer: ["Full Loop", "Weeknight Path", "Cook Anything"],
-};
+const cortexControls = ["Local Cortex (Apple Silicon)", "Public / Hosted (cortex-engine.com)"];
 
 const telemetry = {
   local: ["MODE: LOCAL_ONLY=true ($0)", "RUNTIME: APPLE SILICON + OLLAMA", "SANDBOX: --network none",
@@ -193,7 +189,7 @@ function tracePath(trace: Trace, a: DOMRect, b: DOMRect, board: DOMRect, narrow:
   return route([[x1, y], [x2, y]]);
 }
 
-function Wiring({ layout, active, mode }: { layout: Layout; active?: string; mode: number }) {
+function Wiring({ layout, active }: { layout: Layout; active?: string }) {
   const svg = useRef<SVGSVGElement>(null);
   const id = useId();
   const [paths, setPaths] = useState<string[]>([]);
@@ -219,18 +215,13 @@ function Wiring({ layout, active, mode }: { layout: Layout; active?: string; mod
   return (
     <svg aria-hidden="true" className={styles.wiring} ref={svg}>
       {wires.map(({ from, to, tone, both, dashed }, index) => {
-        const halted = layout === "trading" && mode === 1;
-        const stopped = to === "blocked" || (halted && (to === "execution" || from === "execution"));
-        const feedback = from === "ledger" && to === "risk";
+        const stopped = to === "blocked";
         const connected = active === from || active === to;
-        const filtered = layout === "simmer" && (
-          (mode === 1 && from === "anything") || (mode === 2 && (from === "profile" || from === "path"))
-        );
-        const dim = active ? !connected : filtered;
+        const dim = active && !connected;
         const marker = `${id}-${index}-${stopped ? "stop" : "flow"}`;
         return (
-          <g key={marker} data-tone={halted && feedback ? "rose" : tone}
-            data-emphasis={dim ? "dim" : connected || (feedback && halted) ? "lit" : "normal"}
+          <g key={marker} data-tone={tone}
+            data-emphasis={dim ? "dim" : connected ? "lit" : "normal"}
             data-stopped={stopped} data-wire={`${from}-${to}`}>
             <marker id={marker} markerWidth="10" markerHeight="10" refX="9" refY="5"
               markerUnits="userSpaceOnUse" orient="auto-start-reverse">
@@ -267,7 +258,6 @@ export default function ArchitectureDiagram({ diagram }: { diagram: Architecture
   const layout = diagram.kind === "cortex" ? (mode ? "hosted" : "local") : diagram.kind;
   const nodes = diagram.kind === "cortex" ? (mode ? diagram.hosted : diagram.local) : diagram.nodes;
   const current = nodes.find(node => node.id === (hover ?? focus ?? pinned));
-  const halted = layout === "trading" && mode === 1;
   const routes = traces[layout];
   const strips: Layout[] = diagram.kind === "cortex" ? ["local", "hosted"] : [layout];
   const title = { cortex: "Cortex", trading: "Paper execution", simmer: "Recipe pipeline" }[diagram.kind];
@@ -285,17 +275,19 @@ export default function ArchitectureDiagram({ diagram }: { diagram: Architecture
 
   return (
     <figure className={styles.figure} aria-label={`${title} architecture`} data-project={diagram.kind}
-      data-halted={halted} onKeyDown={event => { if (event.key === "Escape") clear(); }}>
+      onKeyDown={event => { if (event.key === "Escape") clear(); }}>
       <div className={styles.header}>
         <div className={styles.title}><i aria-hidden="true" />{title}</div>
-        <div className={styles.controls} role="group" aria-label={`${title} view`}>
-          {controls[diagram.kind].map((label, index) => (
-            <button type="button" key={label} aria-pressed={mode === index}
-              onClick={() => { clear(); setMode(index); }}>
-              {label}
-            </button>
-          ))}
-        </div>
+        {diagram.kind === "cortex" && (
+          <div className={styles.controls} role="group" aria-label={`${title} view`}>
+            {cortexControls.map((label, index) => (
+              <button type="button" key={label} aria-pressed={mode === index}
+                onClick={() => { clear(); setMode(index); }}>
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       {telemetry[layout].length > 0 && (
         <div className={styles.instruments}>
@@ -317,13 +309,13 @@ export default function ArchitectureDiagram({ diagram }: { diagram: Architecture
           <>
             <div className={styles.firewall}>
               <span>Hard risk boundary</span>
-              <strong role="status">{halted ? "BLOCKED · MANUAL RESUME REQUIRED" : "Risk checks active"}</strong>
+              <strong>Risk checks active</strong>
             </div>
             <span className={styles.feedback}>Persisted halt state</span>
           </>
         )}
         {layout === "simmer" && <span className={styles.bus}>{adaptiveLoop}</span>}
-        <Wiring layout={layout} active={current?.id} mode={mode} />
+        <Wiring layout={layout} active={current?.id} />
         {nodes.map(({ id, tone, title, subtitle, tag, detail }, index) => (
           <button type="button" className={styles.node} key={id} data-tone={tone} data-node={id}
             style={{ gridArea: id }} aria-pressed={pinned === id} aria-description={detail}
@@ -348,8 +340,7 @@ export default function ArchitectureDiagram({ diagram }: { diagram: Architecture
         {routes.map(({ from, to, label, both }) => (
           <li key={label}>
             {nodes.find(node => node.id === from)?.title} {both ? "↔" : "→"} {nodes.find(node => node.id === to)?.title}
-            {" · "}{halted && to === "execution" ? "Orders blocked"
-              : halted && from === "execution" ? "Fill flow stopped in this simulation" : label}
+            {" · "}{label}
           </li>
         ))}
       </ul>
