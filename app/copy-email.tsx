@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-async function writeClipboard(text: string) {
+async function writeClipboard(text: string, restoreFocus: HTMLElement | null) {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
@@ -11,10 +11,10 @@ async function writeClipboard(text: string) {
   } catch {
     // Clipboard permission or a missing API falls through to the textarea copy.
   }
-  return copyWithTextarea(text);
+  return copyWithTextarea(text, restoreFocus);
 }
 
-function copyWithTextarea(text: string) {
+function copyWithTextarea(text: string, restoreFocus: HTMLElement | null) {
   const field = document.createElement("textarea");
   field.value = text;
   field.setAttribute("readonly", "");
@@ -31,6 +31,7 @@ function copyWithTextarea(text: string) {
   } catch {
     copied = false;
   }
+  restoreFocus?.focus();
   document.body.removeChild(field);
   return copied;
 }
@@ -38,6 +39,7 @@ function copyWithTextarea(text: string) {
 export default function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
   const resetTimer = useRef<number | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     return () => {
@@ -46,7 +48,7 @@ export default function CopyEmail({ email }: { email: string }) {
   }, []);
 
   async function copyEmail() {
-    const succeeded = await writeClipboard(email);
+    const succeeded = await writeClipboard(email, buttonRef.current);
     if (!succeeded) return;
     setCopied(true);
     if (resetTimer.current !== null) window.clearTimeout(resetTimer.current);
@@ -62,6 +64,7 @@ export default function CopyEmail({ email }: { email: string }) {
         {email}
       </a>
       <button
+        ref={buttonRef}
         type="button"
         onClick={copyEmail}
         className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-2 text-sm text-muted hover:text-accent"

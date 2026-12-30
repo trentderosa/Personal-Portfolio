@@ -76,16 +76,38 @@ function matchesQuery(action: Action, query: string) {
   return query.split(/\s+/).every((part) => haystack.includes(part));
 }
 
+function isAppleShortcut() {
+  return /Mac|iPhone|iPad|iPod/i.test(navigator.platform) || /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent);
+}
+
+function isTypingTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.isContentEditable) return true;
+  const tag = target.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(target.closest("[contenteditable='true']"));
+}
+
+function shortcutLabel() {
+  return isAppleShortcut() ? "⌘K" : "Ctrl K";
+}
+
 export function CommandPaletteTrigger() {
+  const [shortcut, setShortcut] = useState("Ctrl K");
+
+  useEffect(() => {
+    setShortcut(shortcutLabel());
+  }, []);
+
   return (
     <button
       type="button"
       className={styles.trigger}
       aria-haspopup="dialog"
       aria-label="Open command palette"
+      aria-keyshortcuts="Meta+K Control+K"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
     >
-      <kbd className={styles.triggerKey}>⌘K</kbd>
+      <kbd className={styles.triggerKey}>{shortcut}</kbd>
     </button>
   );
 }
@@ -122,11 +144,12 @@ export function CommandPalette() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        if (open) close();
-        else openPalette();
-      }
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
+      const paletteSearchFocused = open && event.target === inputRef.current;
+      if (isTypingTarget(event.target) && !paletteSearchFocused) return;
+      event.preventDefault();
+      if (open) close();
+      else openPalette();
     }
     function onOpen() {
       openPalette();
@@ -138,6 +161,18 @@ export function CommandPalette() {
       window.removeEventListener(OPEN_EVENT, onOpen);
     };
   }, [close, open, openPalette]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      close();
+    }
+    window.addEventListener("keydown", onEscape, true);
+    return () => window.removeEventListener("keydown", onEscape, true);
+  }, [close, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -277,6 +312,13 @@ export function CommandPalette() {
     if (active >= visible.length) setActive(Math.max(0, visible.length - 1));
   }, [active, visible.length]);
 
+  useEffect(() => {
+    if (!open) return;
+    const action = visible[active];
+    if (!action) return;
+    document.getElementById(`${listId}-${action.id}`)?.scrollIntoView({ block: "nearest" });
+  }, [active, listId, open, visible]);
+
   const grouped = useMemo(() => {
     const groups: { name: Action["group"]; items: Action[] }[] = [];
     for (const action of visible) {
@@ -294,11 +336,6 @@ export function CommandPalette() {
   }
 
   function onDialogKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      close();
-      return;
-    }
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setActive((index) => (visible.length ? (index + 1) % visible.length : 0));
@@ -319,7 +356,8 @@ export function CommandPalette() {
     if (event.key === "Tab") {
       const root = dialogRef.current;
       if (!root) return;
-      const focusable = [...root.querySelectorAll<HTMLElement>("input, button, [href], [tabindex]:not([tabindex='-1'])")];
+      const focusable = [...root.querySelectorAll<HTMLElement>("input, button, [href], select, textarea, [tabindex]")]
+        .filter((element) => !element.hasAttribute("disabled") && element.tabIndex >= 0);
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -386,6 +424,7 @@ export function CommandPalette() {
                     type="button"
                     role="option"
                     aria-selected={selected}
+                    tabIndex={-1}
                     className={selected ? `${styles.option} ${styles.optionActive}` : styles.option}
                     onMouseEnter={() => setActive(index)}
                     onClick={() => void runAction(action)}

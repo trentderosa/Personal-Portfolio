@@ -103,7 +103,7 @@
   width: 100%;
   min-height: 44px;
   padding: .45rem .7rem;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: .45rem;
   background: transparent;
   color: var(--ink);
@@ -112,9 +112,21 @@
   font: 500 .95rem/1.3 ui-sans-serif, system-ui, sans-serif;
 }
 
-.optionActive,
 .option:hover {
   background: var(--tint);
+  color: var(--ink);
+}
+
+.optionActive,
+.optionActive:hover {
+  background: color-mix(in srgb, var(--accent) 22%, var(--paper));
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--ink);
+}
+
+.optionActive .optionHint,
+.optionActive:hover .optionHint {
   color: var(--ink);
 }
 

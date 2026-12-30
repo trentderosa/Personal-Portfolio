@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <VirginiaClock />
           <span className="inline-flex items-center justify-self-end gap-3">
             <CommandPaletteTrigger />
-            <a href="#top">Back to top ↑</a>
+            <a href="#top" className="-my-3 inline-flex min-h-11 min-w-11 items-center">Back to top ↑</a>
           </span>
         </footer>
         <CommandPalette />
