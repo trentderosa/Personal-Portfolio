@@ -8,21 +8,21 @@ export type ProjectDemo = {
   note?: string;
 };
 
-type DiagramNode = {
+export type DiagramTone = "cyan" | "teal" | "indigo" | "violet" | "green" | "amber"
+  | "rose" | "slate" | "coral" | "blue" | "jade";
+
+export type DiagramNode = {
+  id: string;
+  tone: DiagramTone;
   title: string;
   subtitle: string;
-  entry?: string;
+  detail: string;
   tag?: string;
 };
 
-type Step = 1 | 2 | 3 | 4 | 5 | 6;
-
-export type Architecture = {
-  nodes: [DiagramNode, DiagramNode, DiagramNode, DiagramNode, DiagramNode, DiagramNode];
-  edges: { from: Step; to: Step; label: string }[];
-  badge?: string;
-  note?: string;
-};
+export type Architecture =
+  | { kind: "cortex"; local: DiagramNode[]; hosted: DiagramNode[] }
+  | { kind: "trading" | "simmer"; nodes: DiagramNode[] };
 
 type Outline = {
   overview: string;
