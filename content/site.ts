@@ -33,7 +33,7 @@ export const experience = [
     title: consultingRole,
     dates: "Sept 2026 – Present",
     description:
-      "Building custom AI agents and applications for SMB clients, running discovery calls and live demos, and scoping solutions directly with stakeholders.",
+      "I scope projects directly with stakeholders, build custom AI agents and automations, and help teams roll out AI accounts and usage policies.",
   },
   {
     title: "Greystone — IT Intern (Returning Summer 2027 as Full Stack Engineer Intern)",

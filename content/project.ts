@@ -8,6 +8,11 @@ export type ProjectDemo = {
   note?: string;
 };
 
+type Outline = {
+  overview: string;
+  bullets: string[];
+};
+
 // Copy a file in projects/, give it a unique URL slug, then register it in
 // projects/index.ts. Leave out any sections without verified content.
 export type Project = {
@@ -22,6 +27,7 @@ export type Project = {
   privateRepo?: boolean;
   problem?: string[];
   built?: string[];
-  architecture?: string[];
+  architecture?: string[] | Outline;
+  tradeoffs?: Outline;
   results?: string[];
 };

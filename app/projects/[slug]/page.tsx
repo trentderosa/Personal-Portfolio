@@ -29,10 +29,15 @@ export default async function ProjectPage({ params }: Props) {
     links.push({ label: "Repository", href: project.repoUrl });
   }
   const sections = [
-    { title: "The Problem", paragraphs: project.problem },
-    { title: "What I Built", paragraphs: project.built },
-    { title: "Architecture/Tradeoffs", paragraphs: project.architecture, callout: true },
-    { title: "Results", paragraphs: project.results },
+    { title: "The Problem", content: project.problem },
+    { title: "What I Built", content: project.built },
+    {
+      title: project.tradeoffs ? "Architecture" : "Architecture/Tradeoffs",
+      content: project.architecture,
+      callout: true,
+    },
+    { title: "Tradeoffs", content: project.tradeoffs },
+    { title: "Results", content: project.results },
   ];
 
   return (
@@ -80,12 +85,21 @@ export default async function ProjectPage({ params }: Props) {
         )}
       </div>
       {demo && <DemoVideo demo={demo} />}
-      {sections.map(({ title, paragraphs, callout }) =>
-        paragraphs?.length ? (
+      {sections.map(({ title, content, callout }) =>
+        content && (!Array.isArray(content) || content.length > 0) ? (
           <section key={title} className={callout ? "case-section callout" : "case-section"}>
             <h2>{title}</h2>
             <div className="space-y-4">
-              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {Array.isArray(content) ? (
+                content.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+              ) : (
+                <>
+                  <p>{content.overview}</p>
+                  <ul className="list-disc space-y-2 pl-5 leading-relaxed sm:text-lg">
+                    {content.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                  </ul>
+                </>
+              )}
             </div>
           </section>
         ) : null,
