@@ -163,14 +163,20 @@ export function CommandPalette() {
 
   useEffect(() => {
     if (!open) return;
-    function onEscape(event: KeyboardEvent) {
+    function onModalKeyDown(event: KeyboardEvent) {
+      if (event.key === "Tab") {
+        // Clicking non-interactive dialog content can leave focus on the body.
+        event.preventDefault();
+        inputRef.current?.focus();
+        return;
+      }
       if (event.key !== "Escape") return;
       event.preventDefault();
       event.stopImmediatePropagation();
       close();
     }
-    window.addEventListener("keydown", onEscape, true);
-    return () => window.removeEventListener("keydown", onEscape, true);
+    window.addEventListener("keydown", onModalKeyDown, true);
+    return () => window.removeEventListener("keydown", onModalKeyDown, true);
   }, [close, open]);
 
   useEffect(() => {
@@ -355,11 +361,6 @@ export function CommandPalette() {
       event.preventDefault();
       void runAction(action);
       return;
-    }
-    if (event.key === "Tab") {
-      // Options use aria-activedescendant, so search is the only tab stop.
-      event.preventDefault();
-      inputRef.current?.focus();
     }
   }
 
