@@ -17,7 +17,6 @@
 
 .figure[data-project="trading"] { --key: #75d5a9; }
 .figure[data-project="simmer"] { --key: #ff9482; }
-.figure[data-halted="true"] { --key: #ff827c; }
 .figure [data-tone="cyan"] { --tone: #68d9ef; }
 .figure [data-tone="teal"] { --tone: #47ccbd; }
 .figure [data-tone="indigo"] { --tone: #899dff; }
@@ -354,9 +353,6 @@
   background: #090b10;
   padding: .1rem .4rem;
 }
-.figure[data-halted="true"] :is(.feedback, .firewall) { color: var(--key); }
-.figure[data-halted="true"] .firewall strong { background: #3a191c; }
-.figure[data-halted="true"] [data-node="risk"] { --tone: #ff827c; }
 
 /* The two entry points share a core, with a separate lower return bus. */
 .board[data-layout="simmer"] {

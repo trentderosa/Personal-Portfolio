@@ -31,7 +31,7 @@ export default async function ProjectPage({ params }: Props) {
   }
   const sections = [
     { title: "The Problem", content: project.problem },
-    { title: "What I Built", content: project.built },
+    { title: project.builtTitle ?? "What I Built", content: project.built },
     {
       title: project.tradeoffs || project.diagram ? "Architecture" : "Architecture/Tradeoffs",
       content: project.architecture,

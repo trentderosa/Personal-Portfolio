@@ -42,6 +42,7 @@ export type Project = {
   repoUrl?: string;
   privateRepo?: boolean;
   problem?: string[];
+  builtTitle?: string;
   built?: string[];
   architecture?: string[] | Outline;
   diagram?: Architecture;
