@@ -56,7 +56,6 @@ export const moreProjects = [
       "Live production client website showing what the business does, paired with a Formspree-backed quote-intake backend for customer leads (HTML/CSS/JS, Netlify).",
     links: [
       { label: "Website", href: "https://lcojunkremoval.com" },
-      { label: "GitHub", href: "https://github.com/trentderosa/LCO-Junk-Removal" },
     ],
   },
   {
