@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
+import ArchitectureDiagram from "../../architecture-diagram";
 import DemoVideo, { resolveDemo } from "../../demo-video";
 import { Links, linkTarget, PrivateRepo } from "../../links";
 
@@ -32,9 +33,10 @@ export default async function ProjectPage({ params }: Props) {
     { title: "The Problem", content: project.problem },
     { title: "What I Built", content: project.built },
     {
-      title: project.tradeoffs ? "Architecture" : "Architecture/Tradeoffs",
+      title: project.tradeoffs || project.diagram ? "Architecture" : "Architecture/Tradeoffs",
       content: project.architecture,
       callout: true,
+      diagram: project.diagram,
     },
     { title: "Tradeoffs", content: project.tradeoffs },
     { title: "Results", content: project.results },
@@ -85,11 +87,12 @@ export default async function ProjectPage({ params }: Props) {
         )}
       </div>
       {demo && <DemoVideo demo={demo} />}
-      {sections.map(({ title, content, callout }) =>
+      {sections.map(({ title, content, callout, diagram }) =>
         content && (!Array.isArray(content) || content.length > 0) ? (
           <section key={title} className={callout ? "case-section callout" : "case-section"}>
             <h2>{title}</h2>
-            <div className="space-y-4">
+            {diagram && <ArchitectureDiagram diagram={diagram} />}
+            <div className={diagram ? "col-span-full max-w-[72ch] space-y-4" : "space-y-4"}>
               {Array.isArray(content) ? (
                 content.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
               ) : (

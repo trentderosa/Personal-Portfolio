@@ -1,0 +1,241 @@
+.figure {
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "n1" "note" "e12" "n2" "e23" "n3" "e34" "n4" "e42" "e35" "e45" "n5" "e53" "e56" "n6" "e63";
+  margin-right: 1rem;
+}
+
+.grid[data-fork="true"] { margin-left: 1rem; }
+
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: .4rem;
+  padding: 1rem;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, var(--paper));
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+}
+
+.node:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .node { transition: border-color .18s, box-shadow .18s; }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.number, .badge, .tag, .subtitle {
+  font: .8rem/1.45 var(--font-mono);
+}
+
+.number {
+  white-space: nowrap;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.node strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.subtitle, .note, .tag { color: var(--muted); }
+
+.badge, .entry, .note {
+  width: fit-content;
+  padding: .3rem .7rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 1rem;
+  color: var(--accent);
+  font-size: .75rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.badge {
+  margin-bottom: 1.25rem;
+  letter-spacing: .065em;
+  font-weight: 600;
+}
+
+.entry { padding: .2rem .5rem; }
+.tag { font-size: .75rem; padding-top: .35rem; border-top: 1px solid var(--line); }
+
+.note {
+  grid-area: note;
+  align-self: center;
+  margin: .65rem 0 0 2rem;
+  position: relative;
+  padding: .55rem .75rem;
+  border-color: var(--line);
+  color: var(--muted);
+  border-radius: .85rem;
+  overflow-wrap: anywhere;
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  inset: calc(-.65rem - 1px) auto -1px calc(-1rem - 1.75px);
+  border-left: 1.5px solid var(--accent);
+}
+
+.edge {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 4rem;
+  font-size: .8125rem;
+  line-height: 1.35;
+  text-wrap: balance;
+  color: var(--muted);
+  padding-left: 2rem;
+}
+
+.edge svg, .rail, .rail svg {
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.edge svg {
+  position: absolute;
+  inset: 0 auto 0 1rem;
+  width: 1px;
+  height: 100%;
+}
+
+.edge .desktop { display: none; }
+
+[data-feedback="true"].edge { color: var(--accent); }
+.edge[data-feedback="true"] svg, .rail[data-feedback="true"] { stroke-dasharray: 5 4; }
+
+/* On small screens, give returns and the approval branch their own side rails.
+   The first and last two rem line up with the node and edge label respectively. */
+.rail {
+  grid-column: 1;
+  position: absolute;
+  top: 2rem;
+  left: 1rem;
+  width: 100%;
+  height: calc(100% - 4rem);
+}
+
+.rail[data-feedback="false"] {
+  left: -1rem;
+  transform: scaleX(-1);
+}
+
+.edge[data-bypass="true"] {
+  padding: 0 1.25rem;
+  justify-content: center;
+  text-align: center;
+}
+
+.edge[data-bypass="true"] > span {
+  position: relative;
+  background: var(--tint);
+  padding: .125rem .45rem;
+}
+
+/* Leave the left lane open for the desk connection beside the ledger return. */
+@container (width < 45rem) {
+  .grid[data-loop="5"] .edge[data-from="5"][data-bypass="false"] .mobile {
+    top: -4rem;
+    height: calc(100% + 4rem);
+  }
+  .rail[data-from="5"] { left: 2.5rem; width: calc(100% - 1.5rem); }
+  .edge[data-from="5"][data-bypass="true"] { padding-left: 3.5rem; }
+}
+
+@container (min-width: 45rem) {
+  .grid, .grid[data-fork="true"] {
+    margin: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr) 6.5rem) minmax(0, 1fr);
+    grid-template-rows: auto minmax(6.5rem, auto) auto;
+    grid-template-areas:
+      "n1  e12 n2  e23 n3"
+      ".   .   e53 e53 e34"
+      "n6  e56 n5  e45 n4";
+  }
+
+  /* The fork puts the test VM directly below the agent it feeds back into.
+     Route the approved SHA beneath both, from the reviewer to the host. */
+  .grid[data-fork="true"] {
+    grid-template-areas:
+      "n1  e12 n2  e23 n3"
+      "note .  e42 e34 e35"
+      "n6  .   n4  .   n5"
+      "e56 e56 e56 e56 e56";
+  }
+
+  .note { margin: .75rem 0; }
+
+  .note::before, .edge .mobile, .rail { display: none; }
+  .edge .desktop { display: block; }
+  .edge[data-reverse="true"] .desktop { transform: rotate(180deg); }
+  .edge, .edge[data-bypass="true"] {
+    min-height: 0;
+    padding: 0;
+    justify-content: center;
+    text-align: center;
+  }
+  .edge > span, .edge[data-bypass="true"] > span {
+    position: relative;
+    background: var(--tint);
+    padding: .2rem .4rem;
+  }
+
+  .edge[data-route="across"] .desktop {
+    inset: 50% 0 auto;
+    width: 100%;
+    height: 1px;
+  }
+  .edge[data-route="across"] > span {
+    position: absolute;
+    top: calc(50% + .25rem);
+  }
+
+  .edge[data-route="down"] .desktop { left: 50%; }
+  .edge[data-route="down"] > span { max-width: 80%; }
+  .edge[data-route="down"][data-feedback="false"] { margin-left: 3rem; }
+  .grid[data-fork="true"] .edge[data-route="down"][data-feedback="true"] {
+    margin-right: 3rem;
+  }
+
+  .edge[data-route="turn"] { margin-inline: -2rem; }
+  .edge[data-route="turn"] .desktop { inset: 0; width: 100%; }
+  .edge[data-route="turn"] > span { max-width: calc(100% - 1rem); }
+  .edge[data-route="turn"][data-feedback="true"] { margin-left: 10cqw; }
+  .grid[data-loop="6"] {
+    grid-template-areas:
+      "n1  e12 n2  e23 n3"
+      "e63 e63 e63 e63 e34"
+      "n6  e56 n5  e45 n4";
+  }
+  .edge[data-route="under"] { height: 4.5rem; margin-inline: 12%; }
+  .edge[data-route="under"] .desktop { inset: 0; width: 100%; height: 50%; }
+}

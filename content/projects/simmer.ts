@@ -29,6 +29,29 @@ export default {
     "Everyone learns the same skills in order, even when they cook different dishes. Weeknight Basics starts with knife skills, heat control, boiling and timing, then moves on to high-heat sautéing, pan toasting, rice cooking, roasting, searing proteins and building flavor. In slot 10, the Mastery Challenge asks cooks to make a complete meal. Only safety steps are visible at first. Cooks can reveal the others one at a time. “Cook anything” lets cooks choose a dish outside the path.",
     "The demo account has already been through onboarding. The five-step wizard starts with account creation and asks about cooking experience and goals. Cooks choose favorites from 10 cuisines and 5 meal types, flag dietary restrictions and allergies from 13 options, select from 10 pieces of kitchen equipment and set a budget tier. They also choose how many days a week to cook and how long each session should last, from 15 to 60 minutes. Simmer uses that schedule to suggest a weekly pace. Cooks can edit all these preferences in Profile.",
   ],
+  diagram: {
+    nodes: [
+      { title: "Onboarding & Profile", subtitle: "Expo app · 5-step tastes & kitchen" },
+      { title: "Path Personalization", subtitle: "Postgres RPC · 81-dish catalog" },
+      {
+        title: "AI Recipe Engine",
+        subtitle: "Express + Ollama (llama3.2) · Guardrails",
+        entry: '"Cook anything" prompt →',
+        tag: "Zod + diet-guard + 165°F safety",
+      },
+      { title: "Cached Media Pipeline", subtitle: "YouTube API v3 + Wikimedia · Quota-safe" },
+      { title: "Cook Mode & Check-In", subtitle: "Safety steps · Idempotent feedback" },
+      { title: "Coach's Note, XP & Badges", subtitle: "Server RPCs · XP reconciliation" },
+    ],
+    edges: [
+      { from: 1, to: 2, label: "saves preferences" },
+      { from: 2, to: 3, label: "10 personalized dishes" },
+      { from: 3, to: 4, label: "saves recipe & media" },
+      { from: 4, to: 5, label: "renders recipe + videos" },
+      { from: 5, to: 6, label: "idempotent check-in" },
+      { from: 6, to: 3, label: "last 3 check-ins → next Coach's Note" },
+    ],
+  },
   architecture: {
     overview: "Simmer personalizes the meals while keeping the same sequence of skills for everyone.",
     bullets: [
