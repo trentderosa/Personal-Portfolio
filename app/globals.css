@@ -92,23 +92,37 @@
   .project-card h3 { @apply text-[1.375rem] tracking-[-.035em] lg:text-[1.65rem]; }
   .project-card:has(h3 a:is(:hover, :focus-visible)) .arrow { color: var(--accent); }
   .plate {
-    --plate: light-dark(#f6e4d8, #382822);
-    --drawing: light-dark(#a23d1c, #ffac86);
-    @apply relative overflow-hidden rounded-lg;
-    background-color: var(--plate);
-    color: var(--drawing);
+    @apply relative grid place-items-center overflow-hidden rounded-lg;
+    aspect-ratio: 536 / 192;
+    grid-template: 100% / 100%;
+    background: #101923;
+    color: #b9c8cb;
+  }
+  .plate[data-project="cortex-engine"] {
+    background: radial-gradient(circle, #193349, #101923 48%, #0d131b);
   }
   .plate[data-project="trading-bot"] {
-    --plate: light-dark(#dceae3, #1d322f);
-    --drawing: light-dark(#226054, #97d7bd);
+    background: #122624;
+  }
+  .chart-legend {
+    @apply absolute top-[8%] right-5 flex items-center gap-4 font-mono text-[10px] leading-5 tracking-widest sm:text-xs;
+  }
+  .chart-legend span { @apply flex items-center gap-2; }
+  .chart-legend span::before {
+    content: "";
+    @apply size-1.5 rounded-full;
+    background: #9aceba;
+  }
+  .chart-legend span:last-child::before {
+    @apply h-0.5 w-3;
+    background: #e4b579;
   }
   .plate[data-project="client-ai-systems"] {
-    --plate: light-dark(#e0e7f0, #252d3d);
-    --drawing: light-dark(#3b547d, #a3c3f6);
+    background: linear-gradient(135deg, #0e2225, #111c1e);
   }
   .plate[data-project="simmer"] {
-    --plate: light-dark(#f4eacc, #362f20);
-    --drawing: light-dark(#88551a, #efc77e);
+    background: light-dark(#f4eacc, #362f20);
+    color: light-dark(#88551a, #efc77e);
   }
   .plate svg { width: 100%; }
   .timeline { @apply ml-1 max-w-[1020px]; }
@@ -161,8 +175,8 @@
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   a, button { transition: color .18s, background-color .18s, border-color .18s; }
-  .plate svg, .arrow { transition: transform .35s ease-out; }
-  .project-card:has(h3 a:is(:hover, :focus-visible)) .plate svg { transform: scale(1.04); }
+  .plate :is(svg, img), .arrow { transition: transform .35s ease-out; }
+  .project-card:has(h3 a:is(:hover, :focus-visible)) .plate :is(svg, img) { transform: scale(1.04); }
   .project-card:has(h3 a:is(:hover, :focus-visible)) .arrow { transform: translateX(4px); }
   .processor { animation: assemble .85s ease-out; }
   .assembly :is(.processor, .substrate, .board) { transition: translate .35s ease-out; }
