@@ -121,9 +121,12 @@
     background: linear-gradient(135deg, #0e2225, #111c1e);
   }
   .plate[data-project="simmer"] {
-    background: light-dark(#f4eacc, #362f20);
-    color: light-dark(#88551a, #efc77e);
+    background:
+      radial-gradient(ellipse 38% 65% at 50% 59%, #d98a4e1f, transparent),
+      linear-gradient(135deg, #1a1512, #120f0d);
   }
+  .plate[data-project="simmer"] svg { color: #d98a4e; }
+  .plate[data-project="simmer"] path { stroke: #e7b07a; }
   .plate svg { width: 100%; }
   .timeline { @apply ml-1 max-w-[1020px]; }
   .timeline > li:not(:last-child)::before {
