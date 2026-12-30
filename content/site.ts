@@ -79,4 +79,11 @@ export const education = [
   },
 ];
 
-export const certifications = ["Azure Fundamentals (AZ-900)", "PCEP", "DataOps Fundamentals"];
+export const certifications = [
+  "Azure Fundamentals (AZ-900)",
+  "Python Certification — Python Institute (PCEP)",
+  "DataOps Fundamentals",
+];
+
+export const outsideCode =
+  "I like to golf, play pickleball, and spend time with friends and my girlfriend, Krystiana. My dad and I are both into watches, and I love going shopping with my mom. I also have a boxer named Bailey. If I weren’t a software engineer, I’d probably be in architectural engineering.";

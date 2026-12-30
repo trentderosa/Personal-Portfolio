@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/content/project";
 import { projects } from "@/content/projects";
 import {
-  bio, certifications, education, experience, moreProjects, name, profileLinks, subtitle,
+  bio, certifications, education, experience, moreProjects, name, outsideCode, profileLinks, subtitle,
 } from "@/content/site";
 import ProjectPlate from "./project-plate";
 import ChipLink from "./chip-link";
@@ -128,6 +128,10 @@ export default function Home() {
       <Experience />
       <MoreProjects />
       <Education />
+      <section className="grid gap-5 border-t border-line py-12 sm:py-16 md:grid-cols-[1fr_2fr]">
+        <h2 className="text-3xl">Outside Code</h2>
+        <p className="max-w-[65ch] text-pretty">{outsideCode}</p>
+      </section>
     </>
   );
 }

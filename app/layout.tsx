@@ -2,12 +2,32 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { bio, name } from "@/content/site";
 import ThemeToggle from "./theme-toggle";
+import VirginiaClock from "./virginia-clock";
 import Wordmark from "./wordmark";
 import "./globals.css";
 
+const siteUrl = new URL("https://trentderosa.github.io/Personal-Portfolio/");
+const preview = {
+  url: new URL("og-image.png", siteUrl),
+  width: 1200,
+  height: 630,
+  alt: `${name} — Software & AI Engineer · JMU Computer Science`,
+};
+
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: { default: name, template: `%s | ${name}` },
   description: bio,
+  openGraph: {
+    title: name,
+    description: bio,
+    url: siteUrl,
+    images: [preview],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [preview],
+  },
 };
 
 // Apply a saved override before the first paint. CSS handles the OS default.
@@ -32,9 +52,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ThemeToggle />
         </header>
         <main id="main">{children}</main>
-        <footer className="flex justify-between border-t border-line py-8 text-sm text-muted">
+        <footer className="grid grid-cols-2 items-center gap-y-2 border-t border-line py-8 text-sm text-muted sm:grid-cols-[1fr_auto_1fr]">
           <span>{name}</span>
-          <a href="#top">Back to top ↑</a>
+          <VirginiaClock />
+          <a href="#top" className="justify-self-end">Back to top ↑</a>
         </footer>
       </body>
     </html>
