@@ -448,6 +448,7 @@
     display: grid;
     grid-template-rows: subgrid;
     grid-row-start: var(--label-row);
+    justify-content: start;
     row-gap: inherit;
     padding: .625rem .625rem 0;
     margin-inline: 0;
