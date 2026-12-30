@@ -9,6 +9,7 @@ import ProjectPlate from "./project-plate";
 import ChipLink from "./chip-link";
 import CopyEmail from "./copy-email";
 import Illustration from "./illustration";
+import MicroMark from "./micro-mark";
 import { Links, linkTarget, PrivateRepo } from "./links";
 import { resolveDemo } from "./demo-video";
 
@@ -59,12 +60,12 @@ function Experience() {
     <section id="experience" className="home-section">
       <h2>Experience Timeline</h2>
       <ol className="timeline">
-        {experience.map(({ title, dates, description }) => (
+        {experience.map(({ title, dates, description, mark }) => (
           <li key={title} className="relative grid gap-3 pb-12 pl-6 last:pb-0 sm:pl-9 md:grid-cols-[14rem_1fr]">
             <span aria-hidden="true" className="marker" />
             <span className="pt-1 font-mono text-sm text-accent">{dates}</span>
             <div>
-              <h3>{title}</h3>
+              <h3>{mark && <MicroMark name={mark} />}{title}</h3>
               <p className="mt-2">{description}</p>
             </div>
           </li>
@@ -96,17 +97,21 @@ function Education() {
     <section id="education" className="home-section">
       <h2>Education &amp; Certifications</h2>
       <div className="grid gap-7 lg:grid-cols-[1.25fr_1fr_1fr]">
-        {education.map(({ school, degree, details }) => (
+        {education.map(({ school, degree, details, mark }) => (
           <div key={school}>
-            <h3>{school}</h3>
+            <h3>{mark && <MicroMark name={mark} />}{school}</h3>
             <p className="mt-2">{degree}</p>
             <p className="mt-1 text-sm">{details}</p>
           </div>
         ))}
         <div>
           <h3>Certifications</h3>
-          <ul className="mt-2 leading-relaxed text-muted">
-            {certifications.map((item) => <li key={item}>{item}</li>)}
+          <ul className="mt-2 leading-relaxed tracking-[-0.015em] text-muted">
+            {certifications.map(({ mark, label }) => (
+              <li key={mark} className="pl-[22px] -indent-[22px]">
+                <MicroMark name={mark} />{label}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -180,7 +185,11 @@ export default function Home() {
       <MoreProjects />
       <Education />
       <PersonalSection title="Outside of Code">
-        <p className="max-w-[65ch] text-pretty">{outsideCode}</p>
+        <p className="max-w-[65ch] text-pretty">
+          {outsideCode.beforeSchool}{" "}
+          <span className="whitespace-nowrap"><MicroMark name="methodist" />{outsideCode.school}</span>{" "}
+          {outsideCode.afterSchool}
+        </p>
       </PersonalSection>
       <Contact />
     </>

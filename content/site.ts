@@ -44,6 +44,7 @@ export const experience = [
       "Built a Power BI/Power Query vulnerability dashboard from Tenable scan data, audited TopDesk ticket queues, shipped a Python (Microsoft Fabric) + NoSQL + Salesforce Apex duplicate-contact detection workflow, and conducted enterprise loan-servicing platform research to help inform leadership’s decision.",
   },
   {
+    mark: "jmu" as const,
     title: "James Madison University — Undergraduate Research Assistant (AI & Education)",
     dates: "Spring 2026",
     description:
@@ -69,6 +70,7 @@ export const moreProjects = [
 
 export const education = [
   {
+    mark: "jmu" as const,
     school: "James Madison University",
     degree: "B.S. Computer Science, Data Analytics minor",
     details: "Expected May 2028, 3.52 GPA, Spring 2026 Dean’s List",
@@ -81,10 +83,13 @@ export const education = [
 ];
 
 export const certifications = [
-  "Azure Fundamentals (AZ-900)",
-  "Python Certification — Python Institute (PCEP)",
-  "DataOps Fundamentals",
-];
+  { mark: "azure", label: "Azure Fundamentals (AZ-900)" },
+  { mark: "python", label: "Python Certification — Python Institute (PCEP)" },
+  { mark: "dataops", label: "DataOps Fundamentals" },
+] as const;
 
-export const outsideCode =
-  "I started playing baseball at five and played my freshman year at Methodist University before transferring to JMU. These days, I play golf and pickleball. I spend a lot of time with my friends, my girlfriend Krystiana, and my boxer Bailey. My dad and I are both into watches, and I love going shopping with my mom. If I weren’t a software engineer, I’d probably be in architectural engineering.";
+export const outsideCode = {
+  beforeSchool: "I started playing baseball at five and played my freshman year at",
+  school: "Methodist University",
+  afterSchool: "before transferring to JMU. These days, I play golf and pickleball. I spend a lot of time with my friends, my girlfriend Krystiana, and my boxer Bailey. My dad and I are both into watches, and I love going shopping with my mom. If I weren’t a software engineer, I’d probably be in architectural engineering.",
+};
