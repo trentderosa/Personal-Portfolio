@@ -10,14 +10,16 @@ export const bio =
 // Empty values hide their links. Use a full LinkedIn URL and a bare email
 // address. For a PDF, use an HTTPS URL or put the file in public/ and enter
 // its path (e.g. /resume.pdf) without the Pages base path.
-const contact = {
+export const contact = {
+  github: "https://github.com/trentderosa",
   linkedin: "https://www.linkedin.com/in/trent-derosa-40857323a/",
   resume: "/Trent_DeRosa_Resume.pdf",
   email: "trentderosa@gmail.com",
 };
+export const emailHref = contact.email && `mailto:${contact.email}`;
 
 export const profileLinks: SiteLink[] = [
-  { label: "GitHub", href: "https://github.com/trentderosa" },
+  { label: "GitHub", href: contact.github },
   { label: "LinkedIn", href: contact.linkedin },
   {
     label: "Resume PDF",
@@ -25,7 +27,7 @@ export const profileLinks: SiteLink[] = [
       ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${contact.resume}`
       : contact.resume,
   },
-  { label: "Email", href: contact.email && `mailto:${contact.email}` },
+  { label: "Email", href: emailHref },
 ].filter(({ href }) => href);
 
 export const experience = [
@@ -85,4 +87,4 @@ export const certifications = [
 ];
 
 export const outsideCode =
-  "I like to golf, play pickleball, and spend time with friends and my girlfriend, Krystiana. My dad and I are both into watches, and I love going shopping with my mom. I also have a boxer named Bailey. If I weren’t a software engineer, I’d probably be in architectural engineering.";
+  "I started playing baseball at five and played my freshman year at Methodist University before transferring to JMU. These days, I play golf and pickleball. I spend a lot of time with my friends, my girlfriend Krystiana, and my boxer Bailey. My dad and I are both into watches, and I love going shopping with my mom. If I weren’t a software engineer, I’d probably be in architectural engineering.";
