@@ -177,8 +177,10 @@ function tracePath(trace: Trace, a: DOMRect, b: DOMRect, board: DOMRect, narrow:
   }
   if (ports) {
     const down = a.top < b.top;
-    const x1 = a.left - board.left + a.width * ports[0];
     const x2 = b.left - board.left + b.width * ports[1];
+    const start = a.left - board.left + a.width * ports[0];
+    // Nearly aligned ports share one vertical line instead of a tiny jog.
+    const x1 = Math.abs(start - x2) < 12 ? x2 : start;
     const y1 = (down ? a.bottom : a.top) - board.top;
     const y2 = (down ? b.top - blocked : b.bottom) - board.top;
     const y = y1 + (y2 - y1) * bend;
@@ -346,7 +348,8 @@ export default function ArchitectureDiagram({ diagram }: { diagram: Architecture
         {routes.map(({ from, to, label, both }) => (
           <li key={label}>
             {nodes.find(node => node.id === from)?.title} {both ? "↔" : "→"} {nodes.find(node => node.id === to)?.title}
-            {" · "}{halted && to === "execution" ? "Orders blocked" : label}
+            {" · "}{halted && to === "execution" ? "Orders blocked"
+              : halted && from === "execution" ? "Fill flow stopped in this simulation" : label}
           </li>
         ))}
       </ul>
