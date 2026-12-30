@@ -326,6 +326,16 @@
   box-shadow: 0 0 8px currentColor;
   opacity: .7;
 }
+/* Continue the boundary through the glass, behind the gate's text. */
+.node[data-node="risk"] { isolation: isolate; }
+.node[data-node="risk"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px auto -1px 50%;
+  width: 2px;
+  background: linear-gradient(var(--tone), color-mix(in srgb, var(--tone) 38%, transparent) 30% 90%, var(--tone));
+}
 .firewall > * {
   position: relative;
   display: block;
@@ -453,7 +463,8 @@
   }
   .figure .board .node[data-node="anything"] { margin-left: 1.25rem; }
   .firewall { grid-area: wall; padding: .5rem; }
-  .firewall::before { inset: 0 0 auto; border-top: 1px solid; }
+  .firewall::before { inset: 0 auto -1rem 50%; }
+  .firewall > * { margin-inline: auto; }
   .feedback { grid-area: feedback; translate: none; }
   .bus { grid-area: bus; }
   .subtitle { font-size: .8rem; }
