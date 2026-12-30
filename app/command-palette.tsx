@@ -117,7 +117,6 @@ export function CommandPalette() {
   const titleId = useId();
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
   const restoreFocus = useRef<HTMLElement | null>(null);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -331,6 +330,10 @@ export function CommandPalette() {
 
   async function runAction(action: Action) {
     const stayOpen = action.id === "copy-email";
+    if (stayOpen) {
+      setActive(visible.indexOf(action));
+      inputRef.current?.focus();
+    }
     await action.run();
     if (!stayOpen) close();
   }
@@ -354,20 +357,9 @@ export function CommandPalette() {
       return;
     }
     if (event.key === "Tab") {
-      const root = dialogRef.current;
-      if (!root) return;
-      const focusable = [...root.querySelectorAll<HTMLElement>("input, button, [href], select, textarea, [tabindex]")]
-        .filter((element) => !element.hasAttribute("disabled") && element.tabIndex >= 0);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      // Options use aria-activedescendant, so search is the only tab stop.
+      event.preventDefault();
+      inputRef.current?.focus();
     }
   }
 
@@ -382,7 +374,6 @@ export function CommandPalette() {
   return (
     <div className={styles.backdrop} onClick={onBackdropClick}>
       <div
-        ref={dialogRef}
         className={styles.dialog}
         role="dialog"
         aria-modal="true"
