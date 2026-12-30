@@ -7,6 +7,7 @@ import {
 } from "@/content/site";
 import ProjectPlate from "./project-plate";
 import ChipLink from "./chip-link";
+import CopyEmail from "./copy-email";
 import Illustration from "./illustration";
 import { Links, linkTarget, PrivateRepo } from "./links";
 import { resolveDemo } from "./demo-video";
@@ -137,12 +138,10 @@ function Contact() {
   return (
     <PersonalSection title="Get in Touch">
       <div>
-        {emailHref && (
+        {contact.email && (
           <p>
             Let's get in touch:{" "}
-            <a href={emailHref} className="font-semibold text-accent wrap-anywhere hover:underline">
-              {contact.email}
-            </a>
+            <CopyEmail email={contact.email} />
           </p>
         )}
         <div className="mt-3 -ml-[11px] flex gap-2 text-muted">
