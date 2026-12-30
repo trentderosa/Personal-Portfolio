@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
         <header className="masthead flex items-center border-b border-line">
           <Wordmark name={name} />
-          <nav aria-label="Main" className="ml-auto flex gap-3 text-[13px] font-medium sm:gap-9 sm:text-[15px]">
+          <nav aria-label="Main" className="ml-auto flex gap-3 text-[13px] font-medium max-[22.5rem]:gap-2 max-[22.5rem]:text-xs sm:gap-9 sm:text-[15px]">
             <Link href="/#work">Work</Link>
             <Link href="/#experience">Experience</Link>
             <Link href="/#education">Education</Link>

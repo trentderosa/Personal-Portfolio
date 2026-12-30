@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { Architecture, DiagramTone } from "@/content/project";
 import styles from "./architecture-diagram.module.css";
 
@@ -301,8 +301,11 @@ export default function ArchitectureDiagram({ diagram }: { diagram: Architecture
       )}
       <div className={styles.board} data-layout={layout}>
         {zones[layout].map(({ id, title, caption, tone }) => (
-          <div key={id} className={styles.zone} data-zone={id} data-tone={tone}>
-            <span>{title}</span>{caption && <small>{caption}</small>}
+          <div key={id} className={styles.zone} data-zone={id} data-tone={tone}
+            style={{ "--label-row": id } as CSSProperties}>
+            <div className={styles.zoneLabel}>
+              <span>{title}</span>{caption && <small>{caption}</small>}
+            </div>
           </div>
         ))}
         {layout === "trading" && (
