@@ -172,7 +172,7 @@ export default function Home() {
           <h1>{name}</h1>
           <p className="mt-6 text-lg font-medium text-pretty text-ink lg:text-xl">{subtitle}</p>
           <p className="mt-4 text-pretty sm:text-lg">{bio}</p>
-          <div className="mt-7"><Links links={profileLinks} /></div>
+          <div className="profile-links mt-7"><Links links={profileLinks} /></div>
         </div>
         <ChipLink><Illustration /></ChipLink>
       </section>

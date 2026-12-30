@@ -54,13 +54,23 @@
 }
 
 @layer components {
-  .masthead { @apply py-4 sm:py-6; }
+  .masthead { @apply py-3 sm:py-6; }
+  .masthead a, .case-study > a, footer > a {
+    @apply inline-flex min-h-11 min-w-11 items-center;
+  }
+  .masthead nav a { @apply justify-center; }
+  .case-study > a, footer > a { @apply -my-3; }
   .wordmark {
     font: bold 2rem/1 var(--display);
     letter-spacing: -.085em;
   }
   .theme-toggle {
-    @apply ml-3 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-line sm:ml-9 sm:size-10;
+    @apply ml-3 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line sm:ml-9;
+  }
+  @media (width < 22.5rem) {
+    .masthead { margin-inline: -.375rem; }
+    .wordmark { font-size: 1.65rem; }
+    .theme-toggle { margin-left: .5rem; }
   }
   .sun { display: none; }
   [data-theme="dark"] .moon { display: none; }
@@ -74,6 +84,11 @@
     @apply grid items-center gap-8 py-12 md:grid-cols-[1.4fr_1fr] md:py-16 lg:gap-14 lg:py-20;
   }
   .hero h1 { font-size: 13vw; line-height: 1; }
+  .link-list { display: flex; }
+  .profile-links { container-type: inline-size; }
+  @container (width < 26rem) {
+    .profile-links ul { display: grid; grid-template-columns: repeat(2, max-content); }
+  }
   .assembly { @apply w-full; }
   @media (width < 48rem) {
     .hero { grid-template-columns: 1fr 16vw; gap: 0 .5rem; }
@@ -170,7 +185,7 @@
     stroke-linejoin: round;
   }
   .skyline-exit {
-    @apply fixed right-4 bottom-4 z-10 cursor-pointer rounded-full border border-line px-4 py-2 font-mono text-xs sm:right-8 sm:bottom-8;
+    @apply fixed right-4 bottom-4 z-10 min-h-11 cursor-pointer rounded-full border border-line px-4 py-2 font-mono text-xs sm:right-8 sm:bottom-8;
     background: var(--paper);
   }
 }

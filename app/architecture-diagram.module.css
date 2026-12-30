@@ -72,7 +72,9 @@
 
 .figure button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .controls button {
-  min-height: 2.25rem;
+  min-height: 2.75rem;
+  text-wrap: balance;
+  hyphens: none;
   padding: .375rem .85rem;
   background: #12161d;
   border: 1px solid var(--line);
@@ -132,6 +134,7 @@
   background: color-mix(in srgb, var(--tone) 3.5%, transparent);
 }
 
+.zoneLabel { display: contents; }
 .zone small {
   color: var(--muted);
   text-transform: none;
@@ -177,7 +180,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: color-mix(in srgb, var(--tone) 80%, white);
+  color: color-mix(in srgb, var(--tone) 60%, white);
   font: var(--mono);
   letter-spacing: .1em;
   margin-bottom: .15rem;
@@ -218,7 +221,7 @@
     0 0 0 2px color-mix(in srgb, var(--tone) 22%, transparent);
 }
 
-.node[data-emphasis="dim"] { opacity: .4; }
+.node[data-emphasis="dim"], .node[data-node="blocked"]:not([data-emphasis="lit"]) { opacity: .78; }
 
 .inspector {
   position: relative;
@@ -239,7 +242,14 @@
   color: #ebf2fa;
   pointer-events: none;
 }
-.inspector button { pointer-events: auto; flex: none; width: 2rem; font-size: 1.375rem; }
+.inspector button {
+  pointer-events: auto;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -.625rem;
+  font-size: 1.375rem;
+}
 .readout { flex: none; }
 
 /* Match the workspace column, top inset and grid pitch across both Cortex modes. */
@@ -282,7 +292,6 @@
 .node[data-node="cloud"] { margin-bottom: .875rem; }
 .zone[data-zone="disabled"] { grid-area: blocked; border-style: dashed; align-content: center; padding-right: 74%; }
 .node[data-node="blocked"] { margin-block: .875rem; margin-left: 27%; }
-.node[data-node="blocked"]:not([data-emphasis="lit"]) { opacity: .7; }
 .node[data-node="blocked"] .tag { color: #ffaaa6; letter-spacing: .1em; }
 
 /* The two architectural boundaries extend through the full execution plane. */
@@ -333,7 +342,7 @@
   z-index: -1;
   inset: -1px auto -1px 50%;
   width: 2px;
-  background: linear-gradient(var(--tone), color-mix(in srgb, var(--tone) 38%, transparent) 30% 90%, var(--tone));
+  background: linear-gradient(var(--tone), color-mix(in srgb, var(--tone) 9%, transparent) 30% 90%, var(--tone));
 }
 .firewall > * {
   position: relative;
@@ -421,36 +430,36 @@
     padding: 1rem 1.5rem;
     row-gap: 1rem;
   }
+  /* Let each zone's label size its own row above the nodes it encloses. */
   .board[data-layout="local"] {
-    grid-template-areas: "ui" "agent" "workspace" "vault" "sandbox" "review" "desktop";
+    grid-template-areas: "host" "ui" "agent" "workspace" "vault" "offline" "sandbox" "gate" "review" "isolated" "desktop";
   }
-  .board[data-layout="hosted"] { grid-template-areas: "ui" "api" "rag" "store" "cloud" "blocked"; }
+  .board[data-layout="hosted"] {
+    grid-template-areas: "edge" "ui" "cloudCore" "api" "rag" "store" "cloud" "disabled" "blocked";
+  }
   .board[data-layout="trading"] {
-    grid-template-areas: "validation" "data" "strategy" "wall" "risk" "execution" "feedback" "shadow" "ledger" "desk";
+    grid-template-areas: "inset" "validation" "spine" "data" "strategy" "wall" "risk" "execution"
+      "feedback" "state" "shadow" "ledger" "airGap" "desk";
   }
-  .board[data-layout="simmer"] { grid-template-areas: "profile" "anything" "cook" "path" "coach" "core" "media" "bus"; }
+  .board[data-layout="simmer"] {
+    grid-template-areas: "client" "profile" "anything" "cook" "database" "path" "coach" "ai" "core" "external" "media" "bus";
+  }
   .figure .board .zone {
-    padding: .625rem;
-    align-content: start;
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row-start: var(--label-row);
     justify-content: start;
-    flex-direction: column;
+    row-gap: inherit;
+    padding: .625rem .625rem 0;
     margin-inline: 0;
-    gap: .2rem;
-    flex-wrap: nowrap;
   }
-  .board .zone[data-zone="airGap"] { grid-area: desk; }
+  .zoneLabel { display: grid; gap: .2rem; }
+  .zone[data-zone="airGap"] { grid-row-end: desk-end; }
   .figure .board .node[data-node] {
     margin: 0 .5rem;
     min-height: 0;
     gap: .375rem;
     padding: .75rem;
-  }
-  .figure .board .node:is([data-node="ui"], [data-node="sandbox"], [data-node="review"], [data-node="desktop"]) {
-    margin-top: 5.75rem;
-  }
-  .figure .board .node:is([data-node="api"], [data-node="blocked"], [data-node="validation"], [data-node="data"],
-    [data-node="shadow"], [data-node="desk"], [data-node="profile"], [data-node="path"], [data-node="core"], [data-node="media"]) {
-    margin-top: 3.75rem;
   }
   .figure .board .node:is([data-node="ui"], [data-node="vault"], [data-node="sandbox"], [data-node="review"],
     [data-node="desktop"], [data-node="cloud"], [data-node="blocked"], [data-node="validation"], [data-node="execution"],
@@ -471,19 +480,10 @@
 @container (width < 34rem) {
   .header, .telemetry { padding: .75rem; }
   .controls { width: 100%; }
-  .controls button { flex: 1 1 auto; min-height: 2.75rem; padding-inline: .5rem; }
+  .controls button { flex: 1 1 auto; padding-inline: .5rem; }
   .inspector { display: grid; grid-template-columns: 1fr auto; gap: .375rem; padding: .75rem; }
   .inspector > [role="status"] { grid-column: 1 / -1; }
   .inspector button { grid-area: 1 / 2; line-height: 1; }
-}
-
-@container (width < 18rem) {
-  .figure .board .node:is([data-node="ui"], [data-node="sandbox"], [data-node="review"], [data-node="desktop"]) {
-    margin-top: 7.5rem;
-  }
-  .figure .board .node:is([data-node="api"], [data-node="path"], [data-node="core"], [data-node="media"]) {
-    margin-top: 5rem;
-  }
 }
 
 @media (width < 40rem) {
