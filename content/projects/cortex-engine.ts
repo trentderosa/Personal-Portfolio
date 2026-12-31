@@ -1,7 +1,7 @@
 import type { Project } from "../project";
 
 const liveUrl = "https://cortex-engine.com";
-const repoUrl = "https://github.com/trentderosa/gpt-project";
+const repoUrl = "https://github.com/trentderosa/Cortex-Engine";
 
 export default {
   slug: "cortex-engine",
