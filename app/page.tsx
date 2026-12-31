@@ -9,7 +9,7 @@ import ProjectPlate from "./project-plate";
 import ChipLink from "./chip-link";
 import CopyEmail from "./copy-email";
 import Illustration from "./illustration";
-import MicroMark from "./micro-mark";
+import MicroMark, { UniversityLogo } from "./micro-mark";
 import { Links, linkTarget, PrivateRepo } from "./links";
 import { resolveDemo } from "./demo-video";
 
@@ -65,7 +65,7 @@ function Experience() {
             <span aria-hidden="true" className="marker" />
             <span className="pt-1 font-mono text-sm text-accent">{dates}</span>
             <div>
-              <h3>{mark && <MicroMark name={mark} />}{title}</h3>
+              <h3>{mark && <UniversityLogo name={mark} />}{title}</h3>
               <p className="mt-2">{description}</p>
             </div>
           </li>
@@ -99,7 +99,7 @@ function Education() {
       <div className="grid gap-7 lg:grid-cols-[1.25fr_1fr_1fr]">
         {education.map(({ school, degree, details, mark }) => (
           <div key={school}>
-            <h3>{mark && <MicroMark name={mark} />}{school}</h3>
+            <h3><UniversityLogo name={mark} />{school}</h3>
             <p className="mt-2">{degree}</p>
             <p className="mt-1 text-sm">{details}</p>
           </div>

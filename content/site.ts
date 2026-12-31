@@ -76,6 +76,7 @@ export const education = [
     details: "Expected May 2028, 3.52 GPA, Spring 2026 Dean’s List",
   },
   {
+    mark: "methodist" as const,
     school: "Methodist University",
     degree: "B.S. Information Technology",
     details: "Aug 2024 – May 2025, 3.87 GPA",

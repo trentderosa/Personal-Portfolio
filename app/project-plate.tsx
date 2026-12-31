@@ -1,8 +1,5 @@
 import Image from "next/image";
-
-function logoUrl(file: string) {
-  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/${file}`;
-}
+import { logoUrl } from "./logo-url";
 
 function Cortex() {
   return (

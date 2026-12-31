@@ -72,12 +72,12 @@
     .wordmark { font-size: 1.65rem; }
     .theme-toggle { margin-left: .5rem; }
   }
-  .sun { display: none; }
-  [data-theme="dark"] .moon { display: none; }
-  [data-theme="dark"] .sun { display: block; }
+  .sun, .jmu-dark { display: none; }
+  [data-theme="dark"] :is(.moon, .jmu-light) { display: none; }
+  [data-theme="dark"] :is(.sun, .jmu-dark) { display: block; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .moon { display: none; }
-    :root:not([data-theme]) .sun { display: block; }
+    :root:not([data-theme]) :is(.moon, .jmu-light) { display: none; }
+    :root:not([data-theme]) :is(.sun, .jmu-dark) { display: block; }
   }
 
   .hero {
