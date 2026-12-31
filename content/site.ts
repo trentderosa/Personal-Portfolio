@@ -85,7 +85,7 @@ export const education = [
 
 export const certifications = [
   { mark: "azure", label: "Azure Fundamentals (AZ-900)" },
-  { mark: "python", label: "Python Certification — Python Institute (PCEP)" },
+  { mark: "python", label: "Python Certification (PCEP)" },
   { mark: "dataops", label: "DataOps Fundamentals" },
 ] as const;
 

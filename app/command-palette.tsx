@@ -15,7 +15,6 @@ import { projects } from "@/content/projects";
 import { contact } from "@/content/site";
 import styles from "./command-palette.module.css";
 
-const OPEN_EVENT = "command-palette:open";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const HOME_ROUTE = { href: "/", label: "Home" } as const;
@@ -76,40 +75,11 @@ function matchesQuery(action: Action, query: string) {
   return query.split(/\s+/).every((part) => haystack.includes(part));
 }
 
-function isAppleShortcut() {
-  return /Mac|iPhone|iPad|iPod/i.test(navigator.platform) || /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent);
-}
-
 function isTypingTarget(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) return false;
   if (target.isContentEditable) return true;
   const tag = target.tagName;
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(target.closest("[contenteditable='true']"));
-}
-
-function shortcutLabel() {
-  return isAppleShortcut() ? "⌘K" : "Ctrl K";
-}
-
-export function CommandPaletteTrigger() {
-  const [shortcut, setShortcut] = useState("Ctrl K");
-
-  useEffect(() => {
-    setShortcut(shortcutLabel());
-  }, []);
-
-  return (
-    <button
-      type="button"
-      className={styles.trigger}
-      aria-haspopup="dialog"
-      aria-label="Open command palette"
-      aria-keyshortcuts="Meta+K Control+K"
-      onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-    >
-      <kbd className={styles.triggerKey}>{shortcut}</kbd>
-    </button>
-  );
 }
 
 export function CommandPalette() {
@@ -150,15 +120,8 @@ export function CommandPalette() {
       if (open) close();
       else openPalette();
     }
-    function onOpen() {
-      openPalette();
-    }
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener(OPEN_EVENT, onOpen);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener(OPEN_EVENT, onOpen);
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [close, open, openPalette]);
 
   useEffect(() => {
