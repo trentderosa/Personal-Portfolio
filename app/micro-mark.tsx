@@ -21,12 +21,6 @@ export function UniversityLogo({ name }: { name: "jmu" | "methodist" }) {
 const snake = "M5 4V3q0-2 3-2t3 2v3q0 1.5-1.5 1.5h-3A2.5 2.5 0 0 0 4 10v1H3q-2 0-2-3t2-3h5V4Zm1-1.25a.7.7 0 1 0 1.4 0 .7.7 0 1 0-1.4 0";
 
 const marks = {
-  methodist: (
-    <>
-      <path d="M2 2h12v5c0 3.5-2.5 6-6 7.5C4.5 13 2 10.5 2 7Z" />
-      <path d="M5 9.5v-5l3 4 3-4v5" />
-    </>
-  ),
   azure: (
     <path d="M4.5 12.5a3.25 3.25 0 0 1-.6-6.44 4.5 4.5 0 0 1 8.77.85 2.8 2.8 0 0 1-.47 5.59Z" />
   ),
