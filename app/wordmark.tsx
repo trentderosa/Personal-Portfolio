@@ -14,7 +14,7 @@ function greet() {
     return;
   }
   console.log(
-    "%cTrent DeRosa · Portfolio\nDouble-click the chip to visit the lab.\nDouble-click TD. to toggle the NYC skyline.",
+    "%cTrent DeRosa · Portfolio\nDouble-click the chip to visit the lab.\nDouble-click TD. to toggle the NYC skyline.\nPress Cmd+K or Ctrl+K to open the command palette.",
     "font-family: monospace",
   );
 }
