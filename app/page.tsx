@@ -60,12 +60,12 @@ function Experience() {
     <section id="experience" className="home-section">
       <h2>Experience Timeline</h2>
       <ol className="timeline">
-        {experience.map(({ title, dates, description, mark }) => (
+        {experience.map(({ title, dates, description }) => (
           <li key={title} className="relative grid gap-3 pb-12 pl-6 last:pb-0 sm:pl-9 md:grid-cols-[14rem_1fr]">
             <span aria-hidden="true" className="marker" />
             <span className="pt-1 font-mono text-sm text-accent">{dates}</span>
             <div>
-              <h3>{mark && <UniversityLogo name={mark} />}{title}</h3>
+              <h3>{title}</h3>
               <p className="mt-2">{description}</p>
             </div>
           </li>
@@ -185,11 +185,7 @@ export default function Home() {
       <MoreProjects />
       <Education />
       <PersonalSection title="Outside of Code">
-        <p className="max-w-[65ch] text-pretty">
-          {outsideCode.beforeSchool}{" "}
-          <span className="whitespace-nowrap"><MicroMark name="methodist" />{outsideCode.school}</span>{" "}
-          {outsideCode.afterSchool}
-        </p>
+        <p className="max-w-[65ch] text-pretty">{outsideCode}</p>
       </PersonalSection>
       <Contact />
     </>
